@@ -193,18 +193,14 @@
     --ease:cubic-bezier(.16,1,.3,1);
     --ease-io:cubic-bezier(.77,0,.18,1);
   }
-  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-bottom:76px}   /* smooth anchor scrolling; focused elements and anchors stop above the corner Site Index button */
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:72px}   /* smooth anchor scrolling; focused elements and anchors stop below the Navigation menu */
   body{margin:0;background:var(--ground);color:var(--pale);font:400 var(--fs-body)/1.55 var(--text);overflow-x:hidden;
     -webkit-font-smoothing:antialiased}
   body.is-locked{overflow:hidden}
-  /* while the menu is open, a clear pane just under it catches the pointer: a press that falls outside the circle as it
-     grows lands on the page body (and closes the menu, section 5 of the script) rather than on a link or button behind
-     it. The page behind is also made inert, but only once the circle has opened, since that restyles the whole page */
-  body.is-locked::after{content:"";position:fixed;inset:0;z-index:98}
   h1,h2,h3,h4{margin:0;font-family:var(--display);font-weight:400;line-height:.92;letter-spacing:.005em;text-transform:uppercase;
     font-variant-numeric:lining-nums}   /* lining figures: the display face defaults to old-style figures, where a 3 drops below the baseline */
   p{margin:0}
-  img{display:block;max-width:100%}
+  img,img-auto-parallax{display:block;max-width:100%}
   a{color:inherit}
   button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
   ::selection{background:var(--pale);color:var(--red-deep)}
@@ -284,7 +280,15 @@
   .hero__halo.is-placed{opacity:.9}
   /* the main page draws nothing in the header bar, so the hero's top padding is the header's clearance less the height of
      the hours line under the opening sentence; the logo keeps its size */
-  .page-home .hero{padding-top:calc(clamp(40px,3.6vw,56px) + 2 * clamp(14px,1.8vw,26px) + 10px - (1.1 * clamp(22px,1.9vw,29px) + 10px))}
+  .page-home .hero{--home-pad:calc(clamp(40px,3.6vw,56px) + 2 * clamp(14px,1.8vw,26px) + 10px - (1.1 * clamp(22px,1.9vw,29px) + 10px));
+    padding-top:var(--home-pad)}
+  /* the Navigation menu sits at the top right of the hero, so the column under it (the address and the Lifestream box)
+     starts below it; on phones, where that column stacks under the opening sentence, the whole block does */
+  .page-home .hero__where{padding-top:max(0px,var(--menu-top) + var(--menu-h) + 14px - var(--home-pad))}
+  @media (max-width:760px){
+    .page-home .hero__ui{padding-top:max(0px,var(--menu-top) + var(--menu-h) + 10px - var(--home-pad))}
+    .page-home .hero__where{padding-top:0}
+  }
   /* ---------- the intro: a black screen, the logo striking on, the site fading in around it ----------
      Main page only, when the reader arrives from outside the site or reloads it. A small script in the head sets
      .intro-on before the first paint, so the site never shows first. The intro video is laid exactly over the hero
@@ -311,7 +315,7 @@
   .intro-on .hero .hero__the,.intro-on #heroWord{visibility:hidden}   /* during the intro the real title is hidden; only its copy over the black shows */
   /* on the black, the copy's letters flicker in together with the real title's (the same neon rules run on both) */
   .intro-on .hero__logo .sdlogo{visibility:hidden}
-  .intro-on .menubar{opacity:0;pointer-events:none}
+  .intro-on .gmenu{opacity:0;pointer-events:none}
   /* every page but the main one: the header (with "Back to the Den" beside the logo) lies over the top of the first
      section, as on the main page. That section's colour and glow reach the top of the page behind the header, so a
      coloured section (services, casino, rooms) has no hard edge where the header ends; a transparent top border the
@@ -331,12 +335,12 @@
   .hud__home svg{width:13px;height:9px;fill:currentColor;transform:scaleX(-1)}
   /* the foot of every inner page: back to the Den, and on to the next page in the menu (the last page links back one) */
   .pagenav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;background:var(--ground);
-    padding:clamp(28px,5vh,48px) var(--gutter) calc(clamp(28px,5vh,48px) + 80px + env(safe-area-inset-bottom));
+    padding:clamp(28px,5vh,48px) var(--gutter);
     border-top:1px solid var(--line)}
   .pagenav .pill--back .pill__arrow{transform:scaleX(-1)}
   /* ---------- the 404: a dark room, the code as a neon sign, the way back, and a list of every room ---------- */
   .lost{position:relative;overflow:hidden;min-height:100svh;display:flex;flex-direction:column;justify-content:center;
-    align-items:flex-start;padding:clamp(36px,7vh,90px) var(--gutter) calc(clamp(48px,8vh,100px) + 80px + env(safe-area-inset-bottom))}
+    align-items:flex-start;padding:clamp(36px,7vh,90px) var(--gutter) calc(clamp(48px,8vh,100px) + env(safe-area-inset-bottom))}
   /* a soft Electric Purple glow rising from the bottom right corner */
   .lost::before{content:"";position:absolute;right:-12%;bottom:-28%;width:min(90vw,1100px);aspect-ratio:1;pointer-events:none;
     background:radial-gradient(closest-side,rgba(169,0,201,.32),rgba(101,0,168,.12) 55%,rgba(53,0,79,0))}
@@ -357,160 +361,67 @@
   @media (max-width:900px){ .lost__rooms ul{grid-template-columns:repeat(2,minmax(0,1fr))} }
   @media (max-width:560px){ .lost__rooms ul{grid-template-columns:1fr} }
   .hud__mark{line-height:0}   /* the header link is the logo alone; its name is in aria-label */
-  /* the hero's Site Index button (main page only), at the top right under the Lifestream box: a glossy
-     Magenta-to-Electric-Purple pill */
-  .hud__menu{position:relative;z-index:4;display:inline-flex;align-items:center;justify-content:center;gap:11px;
-    margin-top:2px;font-family:var(--mono);font-size:clamp(14px,1.35vw,19px);
-    font-weight:500;letter-spacing:.16em;text-transform:uppercase;padding:14px 30px;color:var(--pale-bright);
-    background:linear-gradient(180deg,rgba(230,0,114,.9),rgba(169,0,201,.94));
-    border:1px solid rgba(255,255,255,.4);border-radius:100px;isolation:isolate;
-    -webkit-backdrop-filter:blur(16px) saturate(180%);backdrop-filter:blur(16px) saturate(180%);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.3),0 14px 30px -14px rgba(0,0,0,.75);
-    transition:background .3s,border-color .3s,box-shadow .3s}
-  /* it stays in the hero; the script fades it out (inline opacity) as it nears the top edge, then hides it */
-  .hud__menu.is-away{visibility:hidden}
-  /* while the menu is open it steps out of the way, as the corner button does: blurred behind the glass at the top right
-     it read as a pink glow behind the first row */
-  body.is-locked .hud__menu{opacity:0!important;transition:opacity .3s}
-  /* the gloss: a white sheen across the top of the pill that fades out by its middle */
-  .hud__menu::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-    background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.03) 26%,rgba(255,255,255,0) 44%)}
-  /* the inner rim: a hairline ring and a faint inner glow. No backdrop filter on this layer: it brightened the pill's fill
-     beyond the corner button's */
-  .hud__menu::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-    box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.24),inset 0 0 8px rgba(255,255,255,.07)}
-  .hud__menu > *{position:relative;z-index:1}   /* the label and icon sit above the gloss and the rim */
-  .hud__menu:hover,.hud__menu:focus-visible{background:linear-gradient(180deg,rgba(169,0,201,.94),rgba(101,0,168,.96));
-    border-color:var(--pale-bright)}
-  .hud__menu svg{width:15px;height:15px;fill:currentColor;transition:transform .45s var(--ease)}
-  .hud__menu[aria-expanded="true"] svg{transform:rotate(90deg)}   /* the grid icon turns a quarter while the menu is open */
-  .hud__menu span{position:relative}
+  /* ---------- the Navigation menu: Glisse's Menu (glisse.kelvinzhang.ca, MIT), a glass pill holding the grid and the
+     word Navigation, that the list of pages grows out of, as on iOS. Glisse brings its own stylesheet (injected first
+     in <head>) and handles reduced motion, reduced transparency and contrast itself; ours are the placing, the word,
+     a darker glass and, on desktops, bigger entries. It is fixed at the top right of every page, level with the
+     header's logo (--menu-top; --menu-h is the pill's height), so it stays in reach all the way down ---------- */
+  :root{--menu-top:calc(clamp(14px,1.8vw,26px) + (clamp(44px,4vw,62px) - 40px) / 2);--menu-h:40px}
+  .gmenu{position:fixed;z-index:98;top:calc(var(--menu-top) + env(safe-area-inset-top));right:var(--gutter);
+    display:flex;align-items:center;font-family:var(--text);--lg-foreground:#FFFFFF;
+    /* a darker glass than Glisse's dark grey, so the pill and its list stand out over the photos (--lg-glass is the
+       list's card; --lg-field-glass the pill's, as Glisse 1.0.1 names it) */
+    --lg-glass:rgb(12 3 18 / .8);--lg-glass-active:rgb(30 12 42 / .84);
+    --lg-field-glass:rgb(12 3 18 / .72);--lg-field-glass-active:rgb(36 14 50 / .8);
+    transition:opacity .45s var(--ease)}
+  .gmenu__links{display:none}   /* the menu's items, read by the script (no script, no menu: inner pages keep Back to the Den) */
+  /* the pill: Glisse makes an icon-only button a circle; the word (put in by the script) widens it */
+  .gmenu .lg-menu > .lg-button[data-icon="only"]{width:auto;padding:0 17px 0 13px;gap:10px}
+  .gmenu__word{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;line-height:1}
+  /* desktops: bigger entries in the list of pages */
+  @media (min-width:1024px){
+    .gmenu .lg-menu-card{width:256px;font-size:17px;border-radius:24px}
+    .gmenu .lg-menu-item{min-height:42px;padding:9px 16px;gap:12px;border-radius:16px}
+  }
+  /* while a photo viewer is open, the menu steps out of the way */
+  body.is-locked .gmenu{opacity:0;pointer-events:none}
 
-  /* the corner Site Index button, parked bottom right on every page. On the main page it fades in once the hero's button
-     has left the screen and fades out when it comes back; elsewhere it is always on. The script only toggles .is-on */
-  /* the same glossy pill as the hero's button, parked --park from the corner and clear of the iPhone home bar; hidden
-     until .is-on */
-  .menubar{--park:clamp(14px,2.5vw,28px);position:fixed;z-index:98;right:var(--park);bottom:calc(var(--park) + env(safe-area-inset-bottom));
-    display:inline-flex;align-items:center;justify-content:center;gap:11px;
-    font-family:var(--mono);font-size:clamp(14px,1.35vw,19px);font-weight:500;letter-spacing:.16em;text-transform:uppercase;
-    padding:14px 30px;color:var(--pale-bright);cursor:pointer;
-    background:linear-gradient(180deg,rgba(230,0,114,.9),rgba(169,0,201,.94));
-    border:1px solid rgba(255,255,255,.4);border-radius:100px;isolation:isolate;
-    -webkit-backdrop-filter:blur(16px) saturate(180%);backdrop-filter:blur(16px) saturate(180%);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.3),0 14px 30px -14px rgba(0,0,0,.75);
-    opacity:0;visibility:hidden;pointer-events:none;transform:translateY(12px);
-    transition:opacity .35s var(--ease),transform .5s var(--ease),background .3s,border-color .3s,visibility 0s linear .35s}
-  .menubar.is-on{opacity:1;visibility:visible;pointer-events:auto;transform:none;
-    transition:opacity .45s var(--ease),transform .55s var(--ease),background .3s,border-color .3s,visibility 0s linear 0s}
-  .menubar:hover,.menubar:focus-visible{background:linear-gradient(180deg,rgba(169,0,201,.94),rgba(101,0,168,.96));border-color:var(--pale-bright)}
-  .menubar::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-    background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.03) 26%,rgba(255,255,255,0) 44%)}
-  .menubar::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-    box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.24),inset 0 0 8px rgba(255,255,255,.07)}
-  .menubar > *{position:relative;z-index:1}
-  .menubar svg{width:15px;height:15px;fill:currentColor;transition:transform .45s var(--ease)}
-  .menubar[aria-expanded="true"] svg{transform:rotate(90deg)}
+  /* ---------- Glisse's Button (glisse.kelvinzhang.ca/docs/components/button) for the way home, the way on, the Discord
+     invite, Gallagh's page, All posters, and the poster and court photo viewers' buttons. The script mounts one in a .gbtn span before each marked link or
+     button and hides the original, which still does the work (a press on the glass clicks it). Without the script
+     the originals stay ---------- */
+  .is-glissed{display:none !important}
+  .gbtn{display:inline-flex;font-family:var(--text);--lg-foreground:#FFFFFF}
+  .gbtn--discord{position:relative;z-index:4;align-self:center;margin-top:clamp(14px,2.2vh,28px)}
+  .gbtn--prev,.gbtn--next-icon{top:50%;transform:translateY(-50%)}
+  .lb .lb__stage .gbtn--prev,.lb .lb__stage .gbtn--next-icon{position:absolute;z-index:2}
+  .gbtn--prev{left:clamp(6px,1.4vw,18px)}
+  .gbtn--next-icon{right:clamp(6px,1.4vw,18px)}
+  .gbtn .gbtn__flip{transform:scaleX(-1)}
+  .gbtn__t{position:relative;top:2px;white-space:nowrap}   /* Libron's ink sits high in its line: this centres it in the glass */
 
-  /* while the menu panel or the court photo viewer is open, the corner button steps out of the way */
-  body.is-locked .menubar{opacity:0;pointer-events:none}
-
-  /* the Site Index menu: the editorial full-screen sheet (after aimran.es's Editorial fullscreen menu). A pane of lightly
-     Midnight-tinted glass over the whole site, so the page stays in view behind it, blurred. It opens as a circle that
-     grows out of whichever Site Index button
-     was pressed (the script sets --ox/--oy) and shrinks back into it; the pages are set large in Cormorant on the right,
-     numbered at the right edge, and rise one after another; hovering or focusing one dims the rest; the current page is
-     Hot Pink italic. The game's copyright notice fades in last along a hairline at the foot, also on the
-     right; the page previews show on the left. The tint (--glass-a top, --glass-b bottom) and the blur are the dials:
-     lighter shows more of the page and costs the rows contrast */
-  .panel{--ox:calc(100% - 58px);--oy:40px;--e-io:cubic-bezier(.76,0,.24,1);--e-out:cubic-bezier(.22,1,.36,1);
-    --glass-a:.56;--glass-b:.7;--glass-blur:9px;
-    position:fixed;z-index:99;inset:0;color:var(--pale);
-    background:linear-gradient(180deg,rgba(53,0,79,var(--glass-a)),rgba(53,0,79,var(--glass-b)));
-    -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(140%);backdrop-filter:blur(var(--glass-blur)) saturate(140%);
-    padding:var(--gutter) var(--gutter) clamp(16px,3vh,28px);display:flex;flex-direction:column;
-    /* it scrolls on its own on short screens (landscape phones), so the notice stays reachable */
-    overflow-y:auto;overscroll-behavior:contain;
-    clip-path:circle(0% at var(--ox) var(--oy));visibility:hidden;
-    transition:clip-path .75s var(--e-io),visibility 0s linear .75s}
-  .panel.is-open{clip-path:circle(150% at var(--ox) var(--oy));visibility:visible;transition:clip-path .75s var(--e-io),visibility 0s linear 0s}
-  /* without a backdrop blur the page behind would show sharp under the rows: the tint thickens to near solid instead */
-  /* on phones the rows cover most of the pane, so the glass is a little thicker there */
-  @media (max-width:760px){ .panel{--glass-a:.62;--glass-b:.76} }
-  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){ .panel{--glass-a:.9;--glass-b:.94} }
-  .panel > nav{margin-top:auto}   /* the list sits at the foot of the sheet, and the top stays reachable when it scrolls */
-  /* the toggle: an outlined pill labelled Close whose two lines cross into an X. It sits centred
-     where the menu opened from, on the Site Index button that was pressed (--ox/--oy). Fixed and filled, so on a
-     short phone where the sheet scrolls, the rows pass under it rather than through it */
-  .panel__close{position:fixed;left:var(--ox);top:var(--cy,var(--oy));translate:-50% -50%;z-index:3;display:inline-flex;align-items:center;
-    gap:11px;height:44px;padding:0 15px 0 18px;border-radius:100px;background:var(--ground);border:1px solid rgba(255,255,255,.24);
-    color:var(--pale);font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;
-    cursor:pointer;transition:border-color .5s,transform .2s}
-  .panel__close:hover,.panel__close:focus-visible{border-color:rgba(255,255,255,.6)}
-  .panel__close:active{transform:scale(.94)}
-  /* on phones it sits at the foot of the screen, centred, wherever the menu opened from */
-  @media (max-width:760px){ .panel__close{left:50%;top:auto;bottom:calc(16px + env(safe-area-inset-bottom));translate:-50% 0} }
-  .panel__lbl{display:block;line-height:16px}
-  .panel__x i{transition:transform .55s cubic-bezier(.34,1.5,.64,1) .3s}
-  .panel__x{position:relative;display:grid;place-items:center;width:16px;height:12px}
-  .panel__x i{position:absolute;width:16px;height:1.5px;border-radius:2px;background:currentColor;transform:translateY(-3px)}
-  .panel__x i + i{transform:translateY(3px)}
-  .panel.is-open .panel__x i{transform:rotate(45deg)}
-  .panel.is-open .panel__x i + i{transform:rotate(-45deg)}
-  /* the pages: each row rises out of its own mask, .06s after the one above; closing drops them back unseen */
-  .panel__list{list-style:none;margin:0;padding:0;counter-reset:room}
-  .panel__list li{width:fit-content;max-width:100%;margin-left:auto;overflow:hidden;counter-increment:room}
-  /* each row is only as wide as its name and tag and sits against the right edge, so the left side stays empty (and
-     hovering it dims nothing). The row runs right to left: the number at the edge, then the name, its tag and the arrow,
-     so the names line up on their right ends the way they used to on their left */
-  .panel__list a{display:flex;flex-direction:row-reverse;width:fit-content;max-width:100%;align-items:center;gap:clamp(14px,2vw,28px);padding:3px 0;color:inherit;text-decoration:none;
-    transform:translateY(105%);transition:transform 0s linear .75s,opacity .3s}
-  .panel.is-open .panel__list a{transform:none;transition:transform .7s var(--e-out) calc(.28s + var(--i,0) * .06s),opacity .3s}
-  .panel__list a::before{content:counter(room,decimal-leading-zero);width:22px;flex:none;font-family:var(--mono);font-size:11px;
-    letter-spacing:.06em;text-align:right;opacity:.6}   /* Pearl at .6 on Midnight, about 7:1 */
-  .panel__list b{font-family:var(--display);font-weight:400;font-size:calc(min(clamp(34px,6.4vw,92px),6vh) * var(--rowk,1));line-height:1.05;
-    letter-spacing:-.02em;transition:transform .5s var(--e-out)}
-  /* each page's tag (Menu, Succubi, Casino…), small, right after its name, then the arrow */
-  .panel__list span{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
-  .panel__list a::after{content:"";width:24px;height:24px;flex:none;background:currentColor;opacity:0;transform:translateX(8px);
-    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M7 7h10v10'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M7 7h10v10'/%3E%3C/svg%3E") center/contain no-repeat;transition:opacity .3s,transform .3s}
-  .panel__list a:focus-visible{outline-offset:-2px}   /* inside the row's mask, which would clip an outer ring */
-  .panel__list a:hover b,.panel__list a:focus-visible b{transform:translateX(-8px)}
-  .panel__list a:hover::after,.panel__list a:focus-visible::after{opacity:.7;transform:none}
-  .panel__list:has(a:hover,a:focus-visible) a:not(:hover):not(:focus-visible){opacity:.3}
-  .panel__list a[aria-current="page"] b{color:var(--red);font-style:italic}   /* Hot Pink on Midnight, 4.5:1 */
-  /* the glass lets a pale page through (Rooms, Services), so every row carries a soft Midnight halo of its own: it keeps
-     the Hot Pink current page above 3:1 and the Pearl rows high without darkening the rest of the pane */
-  .panel__list a{text-shadow:0 0 2px rgba(53,0,79,.9),0 0 8px rgba(53,0,79,.9),0 0 22px rgba(53,0,79,.85)}
-  /* the left-hand side: a screenshot of the page under the pointer or keyboard focus, rising into place; wide screens
-     with a pointer only (from 1100px the rows never reach it), and sized by the screen's height too so it clears the
-     Close pill and the foot */
-  .panel__peek{position:fixed;z-index:1;left:var(--gutter);top:50%;translate:0 -50%;display:none;pointer-events:none;
-    width:min(42vw,680px,calc((100vh - 260px) * 1.6));aspect-ratio:16/10}
-  @media (min-width:1100px) and (hover:hover){ .panel__peek{display:block} }
-  .panel__peek img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:14px;
-    box-shadow:0 30px 80px -30px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.14);opacity:0;transform:translateY(16px) scale(.97);
-    transition:opacity .35s var(--e-out),transform .6s var(--e-out)}
-  .panel__peek img.is-on{opacity:1;transform:none}
-  /* the foot: the game's copyright notice, packed left along a hairline (the right is the Close pill's); it fades in last */
-  .panel__foot{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:flex-start;text-align:left;gap:14px clamp(20px,4vw,56px);
-    margin-top:clamp(22px,4vh,40px);padding-top:16px;border-top:1px solid var(--line);
-    opacity:0;transform:translateY(8px);transition:opacity 0s linear .75s,transform 0s linear .75s}
-  .panel.is-open .panel__foot{opacity:1;transform:none;transition:opacity .4s ease .94s,transform .4s ease .94s}
-  /* the game's copyright notice (Pearl at .72 on Midnight, about 9:1) */
-  .panel__legal{margin:0;font-family:var(--mono);font-size:10.5px;line-height:1.45;letter-spacing:.03em;color:rgba(255,255,255,.72);max-width:46ch}
+  /* the game's copyright notice, at the foot of every page: one line of tiny Bebas, as wide as it needs (on narrow
+     screens it shrinks to fit the line: 52em is the line's width in Bebas with a little to spare) */
+  .legal{background:var(--ground);padding:10px var(--gutter) calc(10px + env(safe-area-inset-bottom));container-type:inline-size;overflow:hidden}
+  .legal p{margin:0;white-space:nowrap;font-family:var(--face);font-size:min(11px,100cqw / 52);line-height:1.2;letter-spacing:.04em;
+    color:rgba(255,255,255,.6)}
 
   /* ---------- hero: full-screen, the venue's stills behind the logo, the name, the buttons and the ticker ---------- */
   .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;
     /* the top padding clears the header: the logo's height, its padding, and a little air */
     padding:calc(clamp(40px,3.6vw,56px) + 2 * clamp(14px,1.8vw,26px) + 10px) var(--gutter) var(--gutter);background:#1A0027;overflow:hidden;isolation:isolate}
-  /* the venue itself: three rows of stills panning in alternating directions, behind everything */
-  .hero__marquee{position:absolute;inset:0;z-index:0;display:flex;flex-direction:column;gap:6px;overflow:hidden}
-  .hero__row{flex:1 1 0;min-height:0;overflow:hidden;display:flex}
-  .hero__track{display:flex;gap:6px;flex:none;width:max-content;
-    animation:heroPan var(--dur,90s) linear infinite;will-change:transform}
-  .hero__row:nth-child(even) .hero__track{animation-direction:reverse}
-  .hero__track img{height:100%;width:auto;flex:none;display:block;object-fit:cover}   /* each still's colour grade is baked into the JPEG by parts/heroes.py, so no CSS filter here */
-  @keyframes heroPan{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+  /* the venue itself: a wall of upright stills, three rows to the screen, drifting diagonally up and to the left behind
+     everything. The wall is ten rows of the set twice over (parts/build.py); one loop moves it half its width (one set)
+     and six rows up (-60%), where the rows repeat, so it never shows a seam. Every other row sits half a still to the
+     left, so the stills are bricked rather than stacked in columns. --rh is a row's height, a third of the hero less
+     the gaps */
+  .hero__marquee{position:absolute;inset:0;z-index:0;overflow:hidden;container-type:size}
+  .hero__plane{--rh:calc((100cqh - 12px) / 3);display:flex;flex-direction:column;width:max-content;
+    animation:heroDrift 150s linear infinite;will-change:transform}
+  .hero__row{flex:none;display:flex;height:var(--rh);margin-bottom:6px}
+  .hero__row:nth-child(even){translate:calc(var(--rh) * -.889) 0}
+  .hero__row img{height:100%;width:auto;flex:none;display:block;object-fit:cover;margin-right:6px}   /* each still's colour grade is baked into the JPEG by parts/heroes.py, so no CSS filter here */
+  @keyframes heroDrift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,-60%,0)}}
 
   /* a violet vignette over the stills, darkest at the top and bottom, so the type reads without tinting the room */
   .hero__scrim{position:absolute;inset:0;z-index:1;pointer-events:none;
@@ -657,12 +568,10 @@
     .ticker.is-wrap .ticker__mono{font-size:10px;letter-spacing:.05em;margin-top:3px}
     .ticker__mono::before,.ticker__mono::after{display:none}
   }
-  /* phones: the Site Index button a size down under the Lifestream box, and the logo allowed a little smaller, so the
-     extra row it makes at the top does not push the banner off the screen */
+  /* phones: the logo allowed a little smaller, so the extra row the Navigation menu makes at the top does not push the
+     banner off the screen */
   @media (max-width:760px){
     .hero__where{gap:8px}
-    .hud__menu{font-size:13px;padding:10px 20px;gap:9px}
-    .hud__menu svg{width:13px;height:13px}
     .hero__logo{min-height:clamp(90px,15vh,340px)}
     .hero__lockup{margin-bottom:24px}
   }
@@ -693,9 +602,9 @@
     gap:12px;aspect-ratio:4/5;width:100%;max-width:520px;background:var(--violet);border:1px solid var(--line);color:var(--pale);
     overflow:hidden}
   /* each item's picture lies over the slot, hidden until its row is hovered (.is-on, set by the script) */
-  .drinks__ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);
+  .drinks__ph :is(img,img-auto-parallax){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);
     transition:opacity .35s var(--ease),transform .6s var(--ease)}
-  .drinks__ph img.is-on{opacity:1;transform:none}
+  .drinks__ph :is(img,img-auto-parallax).is-on{opacity:1;transform:none}
   .drinks__ph .sdlogo{width:clamp(110px,12vw,170px);height:auto}
   .drinks__ph em{font-style:normal;font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:.7}
   @media (max-width:900px){
@@ -726,10 +635,6 @@
   .svc__card{padding:clamp(20px,2.4vw,34px);background:rgba(255,255,255,.05);display:flex;flex-direction:column;gap:18px}
   .svc__tag{display:flex;align-items:center;gap:10px;font-family:var(--face);font-size:clamp(19px,1.7vw,24px);
     letter-spacing:.06em;text-transform:uppercase;line-height:1}
-  /* the dot before each card's title: Pearl for SFW, Hot Pink for NSFW */
-  .svc__tag i{width:7px;height:7px;border-radius:50%;background:var(--sfw);flex:none}
-  
-  .svc__tag--nsfw i{background:var(--nsfw)}
   .svc__row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;padding-top:16px;border-top:1px solid var(--line)}
   .svc__row h4{font-size:clamp(21px,1.9vw,28px)}
   .svc__row p{grid-column:1/-1;font-size:16px;line-height:1.45;opacity:.8}
@@ -738,7 +643,6 @@
   /* the NSFW card comes first, on full Magenta */
   .svc__card--nsfw{background:var(--red-deep)}
   .svc__card--nsfw .price{color:var(--pale-bright)}
-  .svc__card--nsfw .svc__tag i{box-shadow:0 0 0 2px var(--pale)}
   .svc__card--nsfw .svc__row p{opacity:1}   /* descriptions on the NSFW card stay at full opacity: Pearl on Magenta is 4.6:1, and .8 would drop it to 3.2:1 */
   .violet .feature .price{color:var(--pale)}
   .svc__row .price i{font-style:normal;font-size:.86em}
@@ -811,30 +715,26 @@
   .court summary::-webkit-details-marker{display:none}
   .court summary:hover,.court summary:focus-visible{box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
   .court__pic{position:absolute;inset:0;z-index:-1;pointer-events:none}
-  .court__pic img{width:100%;height:100%;object-fit:cover;object-position:center 30%;opacity:0;transform:scale(1.08);
+  .court__pic :is(img,img-auto-parallax){width:100%;height:100%;object-fit:cover;object-position:center 30%;opacity:0;transform:scale(1.08);
     transition:opacity .35s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1)}
   /* a scrim under the name so it reads over the picture */
   .court__pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,0,39,0) 28%,rgba(26,0,39,.94) 70%);
     opacity:0;transition:opacity .35s}
-  .court summary:hover .court__pic img,.court summary:focus-visible .court__pic img{opacity:1;transform:none}
+  .court summary:hover .court__pic :is(img,img-auto-parallax),.court summary:focus-visible .court__pic :is(img,img-auto-parallax){opacity:1;transform:none}
   .court summary:hover .court__pic::after,.court summary:focus-visible .court__pic::after{opacity:1}
-  @media (hover:none){ .court__pic img{opacity:1;transform:none} .court__pic::after{opacity:1} }
+  @media (hover:none){ .court__pic :is(img,img-auto-parallax){opacity:1;transform:none} .court__pic::after{opacity:1} }
   .court__head{display:flex;flex-direction:column;gap:7px;min-width:0}
   /* the one-line teaser under each name, in muted mono */
   .court__tease{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;line-height:1.45;color:var(--mute)}
   .court__name{font-family:var(--face);font-size:clamp(28px,2.6vw,40px);line-height:.9;text-transform:uppercase;overflow-wrap:anywhere}
-  /* the Hot Pink dot at the tile's top left, which swells as it is hovered, and the "+" at its top right that turns
-     into a close mark while the profile is open */
-  .court summary::before{content:"";position:absolute;left:clamp(14px,1.4vw,20px);top:clamp(16px,1.6vw,22px);width:7px;height:7px;
-    border-radius:50%;background:var(--nsfw);transition:transform .4s var(--ease)}
-  .court summary:hover::before{transform:scale(1.6)}
+  /* the "+" at the tile's top right, which turns into a close mark while the profile is open */
   .court summary::after{content:"+";position:absolute;right:clamp(14px,1.4vw,20px);top:clamp(8px,1vw,12px);font-family:var(--face);
     font-size:clamp(24px,2.2vw,32px);line-height:1;transition:transform .45s var(--ease);color:var(--pale);opacity:.8}
   .court summary:hover{color:var(--accent)}
   /* open, the tile stays a tile: its picture shown, a Hot Pink ring, the "+" turned into a close mark */
   .court[open] summary{color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
   .court[open] summary::after{transform:rotate(45deg);color:var(--accent);opacity:1}
-  .court[open] .court__pic img,.court[open] .court__pic::after{opacity:1;transform:none}
+  .court[open] .court__pic :is(img,img-auto-parallax),.court[open] .court__pic::after{opacity:1;transform:none}
   /* ---------- the photos are polaroids: a Pearl paper frame with a deeper bottom edge and the first name on it ---------- */
   .polaroid{display:block;background:var(--polaroid);padding:var(--pp) var(--pp) 0;
     box-shadow:0 1px 0 rgba(0,0,0,.18),0 12px 26px -12px rgba(0,0,0,.75)}
@@ -878,7 +778,7 @@
     cursor:pointer;z-index:var(--i);transform-origin:50% 130%;
     transform:translate(calc(-50% + var(--x)),var(--y)) rotate(var(--r)) scale(var(--s));
     transition:transform .56s cubic-bezier(.34,1.32,.64,1),box-shadow .3s}
-  .court__print img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;object-position:center 30%;background:var(--violet)}
+  .court__print :is(img,img-auto-parallax){display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;object-position:center 30%;background:var(--violet)}
   .court__print .polaroid__name{pointer-events:none;font-size:clamp(14px,1.3vw,19px);padding:.55em .3em .65em}
   .court__print::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;
     background:linear-gradient(135deg,rgba(255,255,255,.35),transparent 45%)}
@@ -917,35 +817,92 @@
   .game p:last-child{margin-bottom:0}
   .game__tag{font-size:16px;line-height:1.5;color:var(--pale-bright);margin-bottom:10px;max-width:none}   /* each game's one-line summary in full Pearl */
   .game ul{margin:0;padding:0;list-style:none}
-  .game li{position:relative;font-size:16px;line-height:1.55;padding-left:18px;margin-bottom:7px;max-width:64ch}
-  /* a faint en dash marks each rule */
-  .game li::before{content:"–";position:absolute;left:0;opacity:.45}
+  .game li{position:relative;font-size:16px;line-height:1.55;margin-bottom:7px;max-width:64ch}
   /* chat commands such as /dice, in the rules and in the lead, are set in the mono face on a faint chip */
   .game code,.casino .lead code{font-family:var(--mono);font-size:.86em;background:rgba(255,255,255,.14);padding:1px 5px;white-space:nowrap}
   @media (max-width:820px){.luck,.games{grid-template-columns:1fr}}
 
-  /* ---------- achievements: an honours board on the Magenta field, set like Gamba (its heading is Gamba's: plain words
-     under the spotlight). Three columns of entries, each under a hairline: a Pearl diamond, the name in Cormorant, what
-     earns it, and its tier in mono. Placeholder copy for now ---------- */
+  /* ---------- achievements: holo cards on the Magenta field, set like Gamba (its heading is Gamba's: plain words under
+     the spotlight). Three columns of cards (two on tablets, one on phones). Placeholder copy for now ---------- */
   /* the heading is Gamba's size, but "Achievements." is twice "Gamba.": it takes the full width with the line under it,
      and on narrow screens it is sized to the screen so it never runs past the edge */
   .achievements .sec__head{grid-template-columns:minmax(0,1fr);gap:clamp(16px,2.4vh,28px)}
   .achievements .sec__head h2{font-size:min(var(--fs-mega),10.6vw);white-space:nowrap}
   .achievements .lead{max-width:52ch}
   .ach__label{margin:clamp(10px,2vh,24px) 0 14px;font-weight:400;opacity:.82}
-  .ach{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(26px,4vw,64px)}
-  .ach__item{position:relative;display:flex;flex-direction:column;gap:10px;padding:clamp(22px,2.8vw,36px) 0 clamp(26px,3.2vw,40px);
-    border-top:1px solid var(--line)}
-  /* the mark: a small Pearl diamond outline that fills as the entry is hovered */
-  .ach__mark{width:12px;height:12px;border:1px solid var(--pale-bright);transform:rotate(45deg);margin:2px 0 8px 2px;
-    transition:background-color .35s var(--ease),transform .5s var(--ease)}
-  .ach__item:hover .ach__mark{background:var(--pale-bright);transform:rotate(225deg)}
-  .ach__name{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(28px,2.6vw,40px);line-height:1.05}
-  .ach__what{margin:0;font-size:16px;line-height:1.55;max-width:36ch}
-  .ach__tier{margin:auto 0 0;padding-top:6px;color:var(--pale-bright);opacity:.78}
+  .ach{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:clamp(30px,4vh,48px) clamp(22px,3vw,48px);padding-block:clamp(6px,1vh,14px)}
   @media (max-width:980px){ .ach{grid-template-columns:repeat(2,minmax(0,1fr))} }
   @media (max-width:600px){ .ach{grid-template-columns:minmax(0,1fr)} }
-  @media (prefers-reduced-motion:reduce){ .ach__mark{transition:none} .ach__item:hover .ach__mark{transform:rotate(45deg)} }
+
+  /* the holo card itself: Sharingan's Holo card (sharingan.hiraiship.app/heroes/holo-card, MIT), its stylesheet ported
+     here as published. The script (block 20) only writes a few custom properties on each card; everything you see is
+     computed here from them: --rx and --ry the tilt in degrees, --px and --py where the light falls (0 to 100), --flip
+     0 for the front and 1 for the back, --glow 0 at rest and 1 under the pointer. The foil colours (--sg-hc-c0 to c3,
+     Hot Pink, Electric Purple, Pearl and a pale violet) and --sg-hc-guilloche (the engraved rosette) come from the script */
+  .sg-hc{--sg-hc-ink:var(--pale-bright);--sg-hc-muted:rgba(255,255,255,.82);position:relative;isolation:isolate;color:var(--sg-hc-ink)}
+  .sg-hc :focus-visible{outline:2px solid var(--sg-hc-ink);outline-offset:3px}
+  /* stage: sizes the card and gives it depth */
+  .sg-hc-stage{justify-self:center;display:flex;flex-direction:column;align-items:center;gap:18px;width:min(100%,440px);margin-inline:auto;
+    container-type:inline-size;perspective:1200px}
+  .sg-hc-card{--rx:0;--ry:0;--px:50;--py:50;--flip:0;--glow:0;
+    position:relative;width:100%;aspect-ratio:1.586;font-size:clamp(9px,4cqw,17px);
+    transform-style:preserve-3d;
+    transform:rotateX(calc(var(--rx) * 1deg)) rotateY(calc(var(--ry) * 1deg + var(--flip) * 180deg));
+    cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .sg-hc-card:not([data-flippable]){cursor:default}
+  .sg-hc-face{position:absolute;inset:0;overflow:hidden;border-radius:4.6%/7.3%;
+    backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    display:flex;flex-direction:column;justify-content:space-between;padding:1.5em 1.6em;
+    color:var(--sg-hc-face-ink);background:var(--sg-hc-face-bg);
+    box-shadow:inset 0 0 0 1px rgb(255 255 255 / .12),0 calc(1.2em + var(--glow) * .8em) calc(2.4em + var(--glow) * 1.6em) -1em rgb(0 0 0 / .45)}
+  .sg-hc-back{transform:rotateY(180deg)}
+  /* the back holds more text: its engraving moves to the corner */
+  .sg-hc[data-pattern="guilloche"] .sg-hc-back .sg-hc-etch{--sg-hc-etch-position:150% 120%;--sg-hc-etch-size:70% auto}
+  .sg-hc[data-surface="dark"] .sg-hc-card{--sg-hc-face-ink:#f4f4f6;--sg-hc-face-sub:rgb(244 244 246 / .72);--sg-hc-face-solid:#1A0027;
+    --sg-hc-face-bg:radial-gradient(120% 140% at 20% 0%,#4a1468,#1A0027 60%,#10001a)}
+  .sg-hc[data-surface="light"] .sg-hc-card{--sg-hc-face-ink:#17171b;--sg-hc-face-sub:rgb(23 23 27 / .6);--sg-hc-face-solid:#fff;
+    --sg-hc-face-bg:radial-gradient(120% 140% at 20% 0%,#ffffff,#ececf0 60%,#dcdce3)}
+  /* printed content sits above the foil, and stays readable over it */
+  .sg-hc-face > :not(.sg-hc-foil){position:relative;z-index:3}
+  .sg-hc[data-surface="dark"] .sg-hc-face{text-shadow:0 1px 2px rgb(0 0 0 / .45)}
+  .sg-hc-row{display:flex;align-items:flex-start;justify-content:space-between;gap:1em}
+  .sg-hc-issuer{font-family:var(--mono);font-size:.78em;font-weight:500;letter-spacing:.22em}
+  .sg-hc-emblem{width:2.6em;height:2.6em;flex:none}
+  .sg-hc-name{margin:0;font-family:var(--display);font-size:2.2em;font-weight:500;line-height:1;letter-spacing:-.01em;text-transform:none}
+  .sg-hc-role{margin:.4em 0 0;font-size:.92em;color:var(--sg-hc-face-sub)}
+  .sg-hc-detail,.sg-hc-number{font-size:.8em;color:var(--sg-hc-face-sub)}
+  .sg-hc-number{font-family:var(--mono);letter-spacing:.12em}
+  .sg-hc-back .sg-hc-title{margin:0;font-family:var(--display);font-size:1.6em;font-weight:500;line-height:1.05}
+  .sg-hc-back .sg-hc-what{margin:.45em 0 0;font-size:.86em;line-height:1.4;color:var(--sg-hc-face-ink)}
+  .sg-hc-back ul{margin:.6em 0 0;padding:0;list-style:none;display:grid;gap:.35em;font-size:.9em;color:var(--sg-hc-face-sub)}
+  .sg-hc-back li::before{content:"✓ ";color:var(--sg-hc-c0)}
+  .sg-hc-back .sg-hc-number{align-self:flex-end}
+  /* foil: a soft sheen everywhere, a bright one in the engraving, the light on top */
+  .sg-hc-foil{position:absolute;inset:0;pointer-events:none;border-radius:inherit}
+  .sg-hc-sheen,.sg-hc-etch{
+    background-image:repeating-linear-gradient(118deg,var(--sg-hc-c0) 0%,var(--sg-hc-c1) 7%,var(--sg-hc-c2) 14%,var(--sg-hc-c3) 21%,var(--sg-hc-c0) 28%);
+    background-size:360% 360%;background-position:calc(var(--px) * 1%) calc(var(--py) * 1%);z-index:1}
+  .sg-hc-sheen{mix-blend-mode:color-dodge;opacity:calc(.16 + var(--glow) * .16)}
+  .sg-hc-etch{mix-blend-mode:color-dodge;opacity:calc(.26 + var(--glow) * .3);
+    -webkit-mask:var(--sg-hc-etch-mask) var(--sg-hc-etch-position) / var(--sg-hc-etch-size) no-repeat;
+    mask:var(--sg-hc-etch-mask) var(--sg-hc-etch-position) / var(--sg-hc-etch-size) no-repeat}
+  .sg-hc[data-pattern="guilloche"] .sg-hc-etch{--sg-hc-etch-mask:var(--sg-hc-guilloche);--sg-hc-etch-position:135% 40%;--sg-hc-etch-size:78% auto}
+  .sg-hc[data-pattern="lines"] .sg-hc-etch{--sg-hc-etch-mask:repeating-linear-gradient(62deg,#000 0 1px,transparent 1px 7px);
+    --sg-hc-etch-position:0 0;--sg-hc-etch-size:100% 100%}
+  .sg-hc[data-pattern="none"] .sg-hc-etch{display:none}
+  .sg-hc[data-surface="light"] .sg-hc-sheen,.sg-hc[data-surface="light"] .sg-hc-etch{mix-blend-mode:multiply;filter:saturate(1.4)}
+  .sg-hc[data-surface="light"] .sg-hc-etch{opacity:calc(.45 + var(--glow) * .3)}
+  .sg-hc-glare{z-index:2;
+    background:radial-gradient(circle at calc(var(--px) * 1%) calc(var(--py) * 1%),rgb(255 255 255 / .5),rgb(255 255 255 / .08) 35%,transparent 60%);
+    mix-blend-mode:overlay;opacity:calc(.45 + var(--glow) * .55)}
+  /* turn over */
+  .sg-hc-flip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:0;border-radius:999px;cursor:pointer;
+    font:inherit;font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--sg-hc-muted);background:transparent}
+  .sg-hc-flip:hover{color:var(--sg-hc-ink)}
+  .sg-hc-flip svg{width:16px;height:16px}
+  .sg-hc-flip[hidden]{display:none}
 
   /* ---------- the house: the staff, set like the courts (the .court rows above), then the DJs and the art credits ---------- */
   .house-sec .sec__head h2{max-width:11ch;font-size:min(clamp(40px,5vw,84px),7vh)}
@@ -1081,7 +1038,7 @@
   .ev a:focus-visible{outline:none}
   .ev a:focus-visible .ev__frame{outline:2px solid var(--accent);outline-offset:3px}
   /* each poster keeps its own shape (natural height): most are not 16:9, and a fixed 16:9 crop cut off their titles */
-  .ev img{display:block;width:100%;height:auto}
+  .ev :is(img,img-auto-parallax){display:block;width:100%;height:auto}
   @media (max-width:900px){.evgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media (max-width:560px){.evgrid{grid-template-columns:1fr}}
   /* once the script has flowed the posters into columns: three, or two from 900px down (phones included) */
@@ -1224,8 +1181,7 @@
     html{scroll-behavior:auto}
     *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
     .rv,.rv.in{opacity:1;transform:none;animation:none}
-    .hero__track{animation:none}
-    .panel,.panel *{transition-delay:0s!important}
+    .hero__plane{animation:none}
   }
 </style>
 </head>
@@ -1236,7 +1192,8 @@
 </svg>
 
 <!-- ============ shared chrome, on every page: the skip link, the header with the logo (and the way home on inner pages),
-     the Site Index menu panel and the corner Site Index button that opens it ============ -->
+     and the Navigation menu (Glisse's Menu, glisse.kelvinzhang.ca/docs/components/menu, mounted by the module
+     script at the foot of the page) ============ -->
 <!-- the intro's black screen and video come first (main page only); the skip link jumps to the welcome ticker on the main page and to <main> elsewhere -->
 <a class="skip" href="#top">Skip to content</a>
 
@@ -1244,39 +1201,27 @@
   <a class="hud__mark" href="./" aria-label="The Succubus Den, main page">
     <video class="sdlogo" width="240" height="210" poster="logo/sd-loop-poster-240.webp" data-webm="logo/sd-loop-240.webm" data-mp4="logo/sd-loop-240.mp4" data-avif="logo/sd-loop-240.avif" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>
   </a>
-  <a class="hud__home" href="./"><svg aria-hidden="true"><use href="#arrow"/></svg>Back to the Den</a>
+  <a class="hud__home" data-gbtn="back" href="./"><svg aria-hidden="true"><use href="#arrow"/></svg>Back to the Den</a>
 </header>
 
-<aside class="panel" id="panel" aria-hidden="true" aria-label="Site Index">
-  <button class="panel__close" id="panelClose" type="button" aria-label="Close the Site Index">
-    <span class="panel__lbl" aria-hidden="true">Close</span>
-    <span class="panel__x" aria-hidden="true"><i></i><i></i></span>
-  </button>
-  <!-- the left-hand side of the open menu: a screenshot of the page under the pointer (or keyboard focus); wide screens only -->
-  <div class="panel__peek" aria-hidden="true"><img data-src="menu/index.webp" alt="" width="960" height="600" data-peek="0"><img data-src="menu/bar.webp" alt="" width="960" height="600" data-peek="1"><img data-src="menu/services.webp" alt="" width="960" height="600" data-peek="2"><img data-src="menu/courts.webp" alt="" width="960" height="600" data-peek="3"><img data-src="menu/house.webp" alt="" width="960" height="600" data-peek="4"><img data-src="menu/casino.webp" alt="" width="960" height="600" data-peek="5"><img data-src="menu/rooms.webp" alt="" width="960" height="600" data-peek="6"><img data-src="menu/achievements.webp" alt="" width="960" height="600" data-peek="7"><img data-src="menu/upcoming.webp" alt="" width="960" height="600" data-peek="8"><img data-src="menu/events.webp" alt="" width="960" height="600" data-peek="9"></div>
-  <nav aria-label="Pages">
-  <ul class="panel__list">
-    <li style="--i:0"><a href="./"><b>The Den</b> <span>Home</span></a></li>
-    <li style="--i:1"><a href="bar.html"><b>Bar</b></a></li>
-    <li style="--i:2"><a href="services.html"><b>Services</b></a></li>
-    <li style="--i:3"><a href="courts.html"><b>Courts</b></a></li>
-    <li style="--i:4"><a href="house.html"><b>The House</b></a></li>
-    <li style="--i:5"><a href="casino.html"><b>Gamba</b></a></li>
-    <li style="--i:6"><a href="rooms.html" aria-current="page"><b>Rooms</b></a></li>
-    <li style="--i:7"><a href="achievements.html"><b>Achievements</b></a></li>
-    <li style="--i:8"><a href="upcoming.html"><b>Upcoming</b></a></li>
-    <li style="--i:9"><a href="events.html"><b>Previous events</b></a></li>
+<!-- the Navigation menu, fixed at the top right of every page: Glisse's glass pill, with the grid and the word
+     Navigation inside it. The links are the menu's items: the script reads them, mounts the Glisse Menu in
+     .gmenu__mount, and the list of pages grows out of the pill, downward -->
+<div class="gmenu" id="menuBar" data-theme="dark">
+  <div class="gmenu__mount"></div>
+  <ul class="gmenu__links" aria-label="Pages">
+    <li><a href="./">Home</a></li>
+    <li><a href="bar.html">Bar</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="courts.html">Courts</a></li>
+    <li><a href="house.html">Staff</a></li>
+    <li><a href="casino.html">Gamba</a></li>
+    <li><a href="rooms.html" aria-current="page">Rooms</a></li>
+    <li><a href="achievements.html">Achievements</a></li>
+    <li><a href="upcoming.html">Upcoming events</a></li>
+    <li><a href="events.html">Previous events</a></li>
   </ul>
-  </nav>
-  <div class="panel__foot">
-    <p class="panel__legal">FINAL FANTASY XIV © 2010–2026 SQUARE ENIX CO., LTD. All rights reserved. A fan venue, not affiliated with Square Enix.</p>
-  </div>
-</aside>
-
-<button class="menubar" id="menuBar" type="button" aria-expanded="false" aria-controls="panel">
-  <span>Site Index</span>
-  <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="5" height="5"/><rect x="10" y="1" width="5" height="5"/><rect x="1" y="10" width="5" height="5"/><rect x="10" y="10" width="5" height="5"/></svg>
-</button>
+</div>
 
 <main id="top">
 
@@ -1383,11 +1328,12 @@
   </section>
 
   <nav class="pagenav" aria-label="More of the Den">
-    <a class="pill pill--back" href="./"><svg class="pill__arrow" aria-hidden="true"><use href="#arrow"/></svg>Back to the Den</a>
-    <a class="pill" href="achievements.html">Next: Achievements <svg class="pill__arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+    <a class="pill pill--back" data-gbtn="back" href="./"><svg class="pill__arrow" aria-hidden="true"><use href="#arrow"/></svg>Back to the Den</a>
+    <a class="pill" data-gbtn="next" href="achievements.html">Next: Achievements <svg class="pill__arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
   </nav>
 
 </main>
+<footer class="legal"><p>FINAL FANTASY XIV © 2010–2026 SQUARE ENIX CO., LTD. All rights reserved. A fan venue, not affiliated with Square Enix.</p></footer>
 
 
 <script>
@@ -1676,167 +1622,6 @@
   // the scrollbar appears once the content is in, narrowing the fit box: measure again after it settles
   addEventListener('load',function(){ setTimeout(fitAll,400); setTimeout(fitAll,1200); });
 
-  /* ---------- 5. the Site Index menu panel: opening, closing, focus, and the two buttons that open it ---------- */
-  run(5, function(){
-    // btn is the hero's own Site Index button (main page only); bar is the corner button, on every page
-    var btn=$('#menuBtn'), bar=$('#menuBar'), panel=$('#panel'), closeBtn=$('#panelClose');
-    if((!btn && !bar) || !panel) return;
-    var first=panel.querySelector('a');
-    // the previews on the right: their images load on the first open, and the one for the row under the pointer (or
-    // keyboard focus) shows; leaving the list, or closing, hides it
-    var peeks=$$('.panel__peek img',panel), list=$('.panel__list',panel), peeked=false;
-    function peek(i){ peeks.forEach(function(im,k){ im.classList.toggle('is-on',k===i); }); }
-    $$('.panel__list a',panel).forEach(function(a,i){
-      a.addEventListener('pointerenter',function(){ peek(i); });
-      a.addEventListener('focus',function(){ peek(i); });
-    });
-    if(list){
-      list.addEventListener('pointerleave',function(){ peek(-1); });
-      list.addEventListener('focusout',function(e){ if(!list.contains(e.relatedTarget)) peek(-1); });
-    }
-    // while the panel is open the page behind it is inert, so Tab cannot walk out of the panel into links hidden
-    // under it; the page is restored before focus goes back to the button that opened it
-    var behind=[].slice.call(document.body.children).filter(function(el){ return el!==panel && el.tagName!=='SCRIPT'; });
-    // opens or closes the panel; on closing, focus goes to focusBack (null when a link is taking the reader away).
-    // Every layout read comes first, then the writes, so the browser restyles the page once rather than after each
-    // read; what would cost the opening a frame (moving focus, making the page behind inert) waits until it is under way
-    var inertT=0;
-    function set(open, focusBack){
-      clearTimeout(inertT);
-      // the sheet opens as a circle from the centre of the button that was pressed (and closes back into it); the
-      // Close button moves with it (--ox/--oy). Moved with transitions off: otherwise the closed circle glides from its
-      // old centre (the top right on the first open, or the other button) and the sheet opens from somewhere along the way
-      var r=open && focusBack ? focusBack.getBoundingClientRect() : null, pad='', top='';
-      if(r){
-        panel.style.transition='none';
-        panel.style.setProperty('--ox',(r.left+r.width/2)+'px'); panel.style.setProperty('--oy',(r.top+r.height/2)+'px');
-      }
-      if(open && panel.style.paddingBottom) panel.style.paddingBottom='';   // a lift left from an earlier open (short screens)
-      if(open && panel.style.paddingTop){ panel.style.paddingTop=''; panel.style.removeProperty('--rowk'); }   // and room made under a Close pill at the top
-      // the one layout pass, then the reads while it is clean. The Close button sits where the menu opened from; when
-      // a row or the foot would fall under it, the sheet's content lifts clear above it (and the sheet scrolls if it
-      // must). The rows and foot are laid out while the sheet is hidden, so they can be measured before it opens (the
-      // foot rests 8px low until it fades in, hence the wider allowance above the button). shortcut: measured on open
-      // only, not on resize while open
-      void panel.offsetWidth;
-      if(open && closeBtn){
-        panel.scrollTop=0;
-        var c=closeBtn.getBoundingClientRect();
-        // does a row or the foot fall under the pill, were it set between L and R across?
-        var hits=function(L,R){ return [].slice.call(panel.querySelectorAll('.panel__list li,.panel__foot > *')).some(function(el){
-          var q=el.getBoundingClientRect();
-          return q.right>L-12 && q.left<R+12 && q.bottom>c.top-20 && q.top<c.bottom+12;
-        }); };
-        var hit=hits(c.left,c.right);
-        // the Close pill always stays on the Site Index button that was pressed, so the button turns into it in one
-        // motion. Opened from the hero's (top right, under the Lifestream box), the rows start below it (top), set smaller
-        // if they no longer fit; from the corner button (bottom right) the content lifts clear above it (pad)
-        var fixed=getComputedStyle(closeBtn).position==='fixed';
-        if(hit && fixed && focusBack===btn && btn && c.top<panel.clientHeight/2) top=(c.bottom+14)+'px';   // phones keep Close at the foot
-        else if(hit) pad=(panel.clientHeight-c.top+16)+'px';
-      }
-      // then the writes
-      if(r) panel.style.transition='';
-      if(open && pad) panel.style.paddingBottom=pad;
-      if(open && top){
-        panel.style.paddingTop=top;
-        // the one extra layout read, only in this case: how far the rows and the foot now run past the sheet
-        // (twice at most: the rows' gaps do not scale with the type, so the first guess can fall a few px short)
-        var lst=$('.panel__list',panel), k=1;
-        for(var n=0; n<2 && lst; n++){
-          var over=panel.scrollHeight-panel.clientHeight; if(over<=0) break;
-          var L=lst.getBoundingClientRect().height; if(!L) break;
-          k=Math.max(.6,k*(1-(over+6)/L)); panel.style.setProperty('--rowk',k.toFixed(3));
-        }
-      }
-      panel.classList.toggle('is-open',open);
-      [btn,bar].forEach(function(b){ if(b) b.setAttribute('aria-expanded',open?'true':'false'); });
-      panel.setAttribute('aria-hidden',open?'false':'true');
-      document.body.classList.toggle('is-locked',open);
-      if(!open){
-        peek(-1);
-        // the page is restored before focus goes back to the button that opened it
-        behind.forEach(function(el){ el.inert=false; });
-        if(focusBack && focusBack.focus) focusBack.focus();
-        return;
-      }
-      if(!peeked){ peeked=true; peeks.forEach(function(im){ im.src=im.getAttribute('data-src'); }); }
-      // focus moves in on the next frame, once the circle has started: to the Close button, or failing that to the
-      // first link. The page behind goes inert once the circle has finished (.75s): that restyles the whole page, and
-      // during the opening it cost a dropped frame
-      requestAnimationFrame(function(){
-        if(!panel.classList.contains('is-open')) return;
-        if(closeBtn) closeBtn.focus({preventScroll:true});
-        else if(first) first.focus({preventScroll:true});
-      });
-      inertT=setTimeout(function(){
-        if(panel.classList.contains('is-open')) behind.forEach(function(el){ el.inert=true; });
-      },760);
-    }
-    // Close and Escape send focus to whichever Site Index button is on screen now: the corner button once it is
-    // showing (and on every inner page), otherwise the hero's
-    var opener=null;
-    function back(){
-      return (bar && bar.classList.contains('is-on')) || !btn ? bar : btn;
-    }
-    if(btn) btn.addEventListener('click',function(){ var o=!panel.classList.contains('is-open'); if(o) opener=btn; set(o, btn); });
-    if(bar) bar.addEventListener('click',function(){ var o=!panel.classList.contains('is-open'); if(o) opener=bar; set(o, bar); });
-    if(closeBtn) closeBtn.addEventListener('click',function(){ set(false, back()); });
-    // a link inside the panel navigates away, so focus is not sent back
-    panel.addEventListener('click',function(e){ if(e.target.closest('a')) set(false,null); });
-    // clicking anywhere outside the panel closes it; it slides out on its own transition
-    document.addEventListener('pointerdown',function(e){
-      if(!panel.classList.contains('is-open')) return;
-      if(panel.contains(e.target) || (btn && btn.contains(e.target)) || (bar && bar.contains(e.target))) return;
-      set(false,null);
-    });
-    addEventListener('keydown',function(e){
-      if(e.key==='Escape' && panel.classList.contains('is-open')){ set(false, back()); }
-    });
-
-    // the sheet's backdrop blur is built by the graphics card the first time it is drawn, which cost the first opening
-    // a frame or two. Shortly after load, a full-screen pane with the same blur is drawn for three frames at 1% opacity
-    // (nothing to see), so that work is done before anyone opens the menu
-    addEventListener('load',function(){
-      setTimeout(function(){
-        var cs=getComputedStyle(panel), f=cs.backdropFilter || cs.webkitBackdropFilter;
-        if(!f || f==='none') return;
-        var d=document.createElement('div');
-        d.setAttribute('aria-hidden','true');
-        d.style.cssText='position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.011';
-        d.style.webkitBackdropFilter=f; d.style.backdropFilter=f;
-        document.body.appendChild(d);
-        requestAnimationFrame(function(){ requestAnimationFrame(function(){ requestAnimationFrame(function(){ d.remove(); }); }); });
-      },600);
-    });
-
-    // inner pages have no hero button: the corner button is simply always on
-    if(bar && !btn){ bar.classList.add('is-on'); return; }
-    // on the main page the hero's button stays in the hero (top right, under the Lifestream box) and fades out as it
-    // nears the top edge; once it has gone, the corner button fades in at the bottom right (and out again on the way up)
-    if(bar){
-      var ticking=false;
-      function place(){
-        ticking=false;
-        var r=btn.getBoundingClientRect(), vh=document.documentElement.clientHeight;
-        // fully visible until its top is 102px from the top edge, gone by 12px (it rests lower than that)
-        var f=clamp((r.top-12)/90,0,1);
-        if(reduce) f=f<.5?0:1;
-        btn.style.opacity=f<1?f.toFixed(3):'';
-        btn.classList.toggle('is-away',f===0);
-        // a hero button below the fold (short landscape phones) counts as off screen too
-        bar.classList.toggle('is-on', f<.5 || r.top>vh);
-      }
-      function req(){ if(!ticking){ ticking=true; requestAnimationFrame(place); } }
-      place();
-      addEventListener('scroll',req,{passive:true});
-      addEventListener('resize',req);
-      // the wordmark is refitted once fonts arrive, which moves the hero button: check again then
-      if(document.fonts && document.fonts.ready) document.fonts.ready.then(req);
-      addEventListener('load',function(){ req(); setTimeout(req,500); setTimeout(req,1300); });
-    }
-  });
-
   /* ---------- 6. the hero's Discord invite: solid blue until it has been clicked, remembered in localStorage ---------- */
   run(6, function(){
     var d=$('#heroDiscord'); if(!d) return;
@@ -1871,7 +1656,7 @@
     var idx=function(f){ var a=f.querySelector('a'); return a ? (parseInt(a.getAttribute('data-lb'),10)||0) : 0; };
     var tiles=$$('.ev',grid).sort(function(a,b){ return idx(a)-idx(b); });
     if(!tiles.length) return;
-    var ratio=function(f){ var i=f.querySelector('img'); return (+i.getAttribute('height')||9)/(+i.getAttribute('width')||16); };
+    var ratio=function(f){ var i=f.querySelector('img,img-auto-parallax'); return (+i.getAttribute('height')||9)/(+i.getAttribute('width')||16); };
     // how far each column drifts up over the wall's pass through the screen, as a share of the screen height
     var cols=[], speeds=[0.05,0.11,0.025];
     function layout(){
@@ -2011,7 +1796,7 @@
   /* ---------- 12. the event posters: the full-screen viewer for every poster on the wall ---------- */
   run(12, function(){
     var list=$$('.ev').map(function(fig){
-      var img=fig.querySelector('img'), a=fig.querySelector('a');
+      var img=fig.querySelector('img,img-auto-parallax'), a=fig.querySelector('a');
       return {src:img.getAttribute('src'), title:a.getAttribute('data-title')||'', date:a.getAttribute('data-date')||'',
               w:+img.getAttribute('width')||16, h:+img.getAttribute('height')||9, i:parseInt(a.getAttribute('data-lb'),10)||0, a:a};
     }).sort(function(a,b){ return a.i-b.i; });
@@ -2058,7 +1843,7 @@
         return {left:s.left+img.offsetLeft, top:s.top+img.offsetTop, width:img.offsetWidth, height:img.offsetHeight};
       }
       function tile(){
-        var t=list[at].a.querySelector('img'), r=t && t.getBoundingClientRect();
+        var t=list[at].a.querySelector('img,img-auto-parallax'), r=t && t.getBoundingClientRect();
         return r && r.width && r.bottom>0 && r.top<innerHeight ? r : null;
       }
       function toTile(f,t){
@@ -2217,12 +2002,12 @@
      profile's prints (hidden in the closed profiles, so the browser would otherwise wait) are fetched and decoded one
      after another, so the first opening of a profile has its pictures ready instead of decoding them mid-animation ---------- */
   run('13b', function(){
-    var imgs=$$('.court__pic img,.court__print img'); if(!imgs.length) return;
+    var imgs=$$('.court__pic :is(img,img-auto-parallax),.court__print :is(img,img-auto-parallax)'); if(!imgs.length) return;
     var kept=[], seen={};
     function next(i){
       if(i>=imgs.length) return;
       var im=imgs[i], src=im.currentSrc || im.getAttribute('src');
-      im.loading='eager';
+      if(im.tagName==='IMG') im.loading='eager';   // a depth photo (block 22) keeps its own loading: its depth is estimated once it loads
       if(seen[src]){ next(i+1); return; } seen[src]=1;
       var pre=new Image(); pre.decoding='async'; pre.src=src; kept.push(pre);   // kept, so the decoded copy is not dropped
       var go=function(){ next(i+1); };
@@ -2289,7 +2074,7 @@
       var w=btn.closest('.court__wrap'), court=w && w.previousElementSibling;
       var name=court && $('.court__name',court);
       var who=name && name.firstChild ? name.firstChild.textContent.replace(/\s+/g,' ').trim() : 'Court';
-      list=$$('img',btn).map(function(im){ return {src:im.getAttribute('src'), alt:who+' photo'}; });
+      list=$$('img,img-auto-parallax',btn).map(function(im){ return {src:im.getAttribute('src'), alt:who+' photo'}; });
       if(!list.length) return;
       at=clamp(start||0,0,list.length-1); opener=btn.querySelectorAll('.court__print')[at]||btn; setFill(false);
       ttl.textContent=who;
@@ -2344,8 +2129,8 @@
   /* ---------- 15. the bar: hovering an item shows its picture in the photo slot beside the list ---------- */
   run(15, function(){
     var ph=$('.drinks__ph'); if(!ph) return;
-    var imgs=$$('img[data-shot]',ph);
-    function show(i){ imgs.forEach(function(im){ im.classList.toggle('is-on', +im.getAttribute('data-shot')===i); }); }
+    // read each time: block 22 may have swapped the pictures for their depth versions since
+    function show(i){ $$('[data-shot]',ph).forEach(function(im){ im.classList.toggle('is-on', +im.getAttribute('data-shot')===i); }); }
     $$('.drink[data-shot]').forEach(function(r){
       r.addEventListener('pointerenter',function(){ show(+r.getAttribute('data-shot')); });
     });
@@ -2454,7 +2239,312 @@
       });
     });
   });
+
+  /* ---------- 20. the achievements' holo cards (Sharingan's Holo card, sharingan.hiraiship.app/heroes/holo-card, MIT):
+     its engine (engine.ts, with the loop, visibility and motion helpers from its core) ported to plain script. Each card
+     leans toward the pointer and its light follows it; on phones it follows the device's tilt (iOS asks on the first
+     touch); nobody touching it, it drifts slowly. A click on the card, or its button, turns it over. The one change for
+     six cards on a page: each drifts on its own phase, so they do not sway in step. Under reduced motion (or
+     ?motion=off) the cards hold still at rest; ?motion=final holds them at the source's fixed angle for screenshots ---------- */
+  run(20, function(){
+    var hosts=$$('[data-holo]'); if(!hosts.length) return;
+    // the look (the source's config): the foil's colours in the order the rainbow runs, the dark surface, the
+    // engraved rosette, tilt, gyro and turning over all on
+    var COLORS=['#FF5FAE','#C04BFF','#FFF4FB','#9F7BFF'];
+    // wavy concentric rings in two opposite phases: the crossed lines of a banknote rosette (styles.ts's guilloche())
+    var paths=[];
+    [1,-1].forEach(function(phase){
+      for(var ring=0; ring<16; ring++){
+        var d='';
+        for(var i=0; i<=360; i++){
+          var t=(i/360)*Math.PI*2, r=6+ring*3+2.4*Math.sin(14*t+phase*ring*.8);
+          d+=(i?'L':'M')+(r*Math.cos(t)).toFixed(2)+' '+(r*Math.sin(t)).toFixed(2);
+        }
+        paths.push("<path d='"+d+"Z'/>");
+      }
+    });
+    var svg="<svg xmlns='http://www.w3.org/2000/svg' viewBox='-56 -56 112 112'><g fill='none' stroke='white' stroke-width='0.45'>"+paths.join('')+'</g></svg>';
+    var GUILLOCHE='url("data:image/svg+xml,'+encodeURIComponent(svg)+'")';
+
+    function motionMode(){
+      var forced=new URLSearchParams(location.search).get('motion');
+      if(forced==='final' || forced==='off') return forced;
+      var a=document.documentElement.getAttribute('data-motion');
+      if(a==='final' || a==='off') return a;
+      return matchMedia('(prefers-reduced-motion: reduce)').matches ? 'reduced' : 'ready';
+    }
+    // one requestAnimationFrame loop for every card, running only while one of them is on screen (loop.ts)
+    var cbs=[], handle=0, start=0, last=0;
+    function tick(now){
+      var time=(now-start)/1000, delta=Math.min(1/30,Math.max(0,(now-last)/1000)); last=now;
+      cbs.slice().forEach(function(f){ f(time,delta); });
+      handle=cbs.length ? requestAnimationFrame(tick) : 0;
+    }
+    function addFrame(f){
+      cbs.push(f);
+      if(!handle){ start=start||performance.now(); last=performance.now(); handle=requestAnimationFrame(tick); }
+      return function(){ var i=cbs.indexOf(f); if(i>=0) cbs.splice(i,1); if(!cbs.length && handle){ cancelAnimationFrame(handle); handle=0; } };
+    }
+    var clampN=function(v,a,b){ return Math.min(b,Math.max(a,v)); };
+    var AT_REST={rx:0,ry:0,px:65,py:30,glow:.2,flip:0};
+    var FINAL={rx:-6,ry:14,px:72,py:28,glow:.4,flip:0};
+    var touchScreen=matchMedia('(pointer: coarse)').matches;
+    var Orientation=typeof DeviceOrientationEvent==='undefined' ? null : DeviceOrientationEvent;
+
+    hosts.forEach(function(host,n){
+      var card=host.querySelector('[data-sg-card]'); if(!card) return;
+      var mode=motionMode(), phase=n*1.7;
+      host.style.setProperty('--sg-hc-guilloche',GUILLOCHE);
+      for(var c=0; c<4; c++) host.style.setProperty('--sg-hc-c'+c, COLORS[c%COLORS.length]);
+      host.setAttribute('data-surface','dark'); host.setAttribute('data-pattern','guilloche'); host.setAttribute('data-motion',mode);
+      var front=card.querySelector('[data-sg-front]') || card.firstElementChild, back=card.querySelector('[data-sg-back]');
+      var flipBtn=host.querySelector('[data-sg-flip]');
+      card.toggleAttribute('data-flippable',!!back);
+      if(flipBtn){ flipBtn.hidden=!back; flipBtn.setAttribute('aria-pressed','false'); }
+
+      var current={rx:0,ry:0,px:65,py:30,glow:.2,flip:0}, target={rx:0,ry:0,px:65,py:30,glow:.2,flip:0};
+      function paint(p){
+        card.style.setProperty('--rx',p.rx.toFixed(2)); card.style.setProperty('--ry',p.ry.toFixed(2));
+        card.style.setProperty('--px',p.px.toFixed(1)); card.style.setProperty('--py',p.py.toFixed(1));
+        card.style.setProperty('--glow',p.glow.toFixed(3)); card.style.setProperty('--flip',p.flip.toFixed(4));
+      }
+      function still(){ return mode==='final' ? FINAL : AT_REST; }
+      function stillWith(flip){ var s=still(); return {rx:s.rx,ry:s.ry,px:s.px,py:s.py,glow:s.glow,flip:flip}; }
+
+      // turning over: the face away from the reader is inert and hidden from assistive tech
+      var flipped=false;
+      function setFlipped(next){
+        flipped=next;
+        front.inert=flipped; front.setAttribute('aria-hidden',String(flipped));
+        if(back){ back.inert=!flipped; back.setAttribute('aria-hidden',String(!flipped)); }
+        if(flipBtn){
+          flipBtn.setAttribute('aria-pressed',String(flipped));
+          var label=flipBtn.querySelector('span'); if(label) label.textContent=flipped ? 'Turn back' : 'Turn over';
+        }
+        target.flip=flipped ? 1 : 0;
+        if(mode!=='ready') paint(stillWith(target.flip));
+      }
+      if(flipBtn) flipBtn.addEventListener('click',function(){ setFlipped(!flipped); });
+      card.addEventListener('click',function(e){
+        if(!card.hasAttribute('data-flippable') || e.target.closest('a, button')) return;
+        setFlipped(!flipped);
+      });
+
+      // mouse and pen: lean toward the pointer
+      var hovering=false;
+      host.addEventListener('pointermove',function(e){
+        if(e.pointerType==='touch') return;
+        var box=card.getBoundingClientRect();
+        var x=clampN((e.clientX-box.left)/box.width,-.25,1.25), y=clampN((e.clientY-box.top)/box.height,-.25,1.25);
+        var over=x>=0 && x<=1 && y>=0 && y<=1, side=flipped ? -1 : 1;   // facing away when turned over: the lean is mirrored
+        hovering=true;
+        target.rx=(.5-y)*22; target.ry=side*(x-.5)*30; target.px=x*100; target.py=y*100; target.glow=over ? 1 : .5;
+      });
+      host.addEventListener('pointerleave',function(){ hovering=false; });
+
+      // phones: follow the device's tilt, relative to how it was held at first
+      var tilted=null, base=null, listening=false;
+      function orientation(e){
+        if(e.beta===null || e.gamma===null) return;
+        if(!base) base={beta:e.beta,gamma:e.gamma};
+        tilted={beta:e.beta,gamma:e.gamma};
+      }
+      function listen(){ if(listening) return; listening=true; addEventListener('deviceorientation',orientation); }
+      if(touchScreen && Orientation){
+        if(typeof Orientation.requestPermission!=='function') listen();
+        else card.addEventListener('touchend',function(){
+          Orientation.requestPermission().then(function(a){ if(a==='granted') listen(); }).catch(function(){});
+        },{once:true});   // iOS only asks from a user gesture: the first touch on the card
+      }
+
+      var stopFrame=null;
+      function frame(time,delta){
+        if(hovering){ /* the target already follows the pointer */ }
+        else if(tilted && base){
+          var dx=clampN(tilted.gamma-base.gamma,-25,25)/25, dy=clampN(tilted.beta-base.beta,-25,25)/25;
+          target.rx=-dy*12; target.ry=(flipped?-1:1)*dx*16; target.px=50+dx*40; target.py=50+dy*40; target.glow=.6;
+        } else {
+          // nobody is touching it: a slow drift keeps the foil alive
+          var t=time+phase;
+          target.rx=5*Math.sin(t*.37+1); target.ry=10*Math.sin(t*.5); target.px=50+30*Math.sin(t*.5); target.py=45+20*Math.cos(t*.4); target.glow=0;
+        }
+        var ease=1-Math.exp(-delta*8), turn=1-Math.exp(-delta*5);
+        ['rx','ry','px','py','glow'].forEach(function(k){ current[k]+=(target[k]-current[k])*ease; });
+        current.flip+=(target.flip-current.flip)*turn;
+        paint(current);
+      }
+      var ratio=0;
+      function sync(){
+        var go=mode==='ready' && ratio>0;
+        if(go && !stopFrame) stopFrame=addFrame(frame);
+        if(!go && stopFrame){ stopFrame(); stopFrame=null; }
+        if(mode!=='ready') paint(stillWith(target.flip));
+      }
+      new IntersectionObserver(function(es){ ratio=es[0] ? es[0].intersectionRatio : 0; sync(); },{threshold:[0,.25,.5,.75,1]}).observe(host);
+      matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',function(){
+        mode=motionMode(); host.setAttribute('data-motion',mode); sync();
+      });
+      setFlipped(false);
+      paint(mode==='ready' ? current : still());
+      sync();
+    });
+  });
 })();
+</script>
+<!-- ============ the three modules, each failing on its own: the Navigation menu and the glass buttons (Glisse 1.0.1
+     and React 19 from esm.sh, the versions audited) and the photos' depth (img-auto-parallax 0.3.3 from jsDelivr).
+     Without them the menu is simply absent (inner pages keep Back to the Den), the buttons keep their own pill
+     design and the photos stay plain pictures ============ -->
+<script type="importmap">
+{ "imports": {
+  "react": "https://esm.sh/react@19.2.0",
+  "react/": "https://esm.sh/react@19.2.0/",
+  "react-dom": "https://esm.sh/react-dom@19.2.0?external=react",
+  "react-dom/client": "https://esm.sh/react-dom@19.2.0/client?external=react",
+  "glisse": "https://esm.sh/glisse@1.0.1?external=react,react-dom"
+} }
+</script>
+<script type="module">
+  /* ---------- 21. the Navigation menu: Glisse's Menu (glisse.kelvinzhang.ca/docs/components/menu), a glass button that
+     the list of pages grows out of, at the top right of every page. The items are the menu's links (written by
+     parts/build.py, in menu order); the current page carries a tick and takes the reader back to its top. Glisse
+     places, focuses and dismisses it itself; the word Navigation is put inside its pill ---------- */
+  import React from "react";
+  import { createRoot } from "react-dom/client";
+  import { Menu } from "glisse";
+  const h = React.createElement;
+  const bar = document.getElementById("menuBar");
+  const links = bar ? [...bar.querySelectorAll(".gmenu__links a")] : [];
+  if (links.length) {
+    const svg = (kids) => h("svg", { viewBox: "0 0 16 16", fill: "none", stroke: "currentColor", strokeWidth: 1.6,
+      strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true }, kids);
+    const tick = svg(h("path", { d: "M3.5 8.5l3 3 6-7" }));
+    const blank = svg(null);   // the same width as the tick, so every name lines up
+    const grid = h("svg", { viewBox: "0 0 16 16", fill: "currentColor", "aria-hidden": true },
+      [[1, 1], [10, 1], [1, 10], [10, 10]].map(([x, y], i) => h("rect", { key: i, x, y, width: 5, height: 5, rx: .8 })));
+    const items = links.map((a) => {
+      const cur = a.getAttribute("aria-current") === "page", href = a.getAttribute("href");
+      return { label: a.textContent.trim(), icon: cur ? tick : blank,
+        onSelect: cur ? () => scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })
+                      : () => { location.href = href; } };
+    });
+    const mount = bar.querySelector(".gmenu__mount");
+    createRoot(mount).render(h(Menu, { "aria-label": "Navigation", icon: grid, items }));
+    // the word goes inside the pill, after the grid (shown only: the button is named by its aria-label). React
+    // leaves a node it did not make alone
+    const trigger = () => mount.querySelector("button[aria-haspopup]");
+    const ready = () => {
+      const t = trigger();
+      if (!t) return requestAnimationFrame(ready);
+      const w = document.createElement("span");
+      w.className = "gmenu__word"; w.setAttribute("aria-hidden", "true"); w.textContent = "Navigation";
+      t.append(w);
+      bar.classList.add("is-ready");
+    };
+    ready();
+  }
+</script>
+<script type="module">
+  /* ---------- 23. Glisse's Button (glisse.kelvinzhang.ca/docs/components/button) for every way home and way on, the
+     Discord invite, Gallagh's page, All posters, and the poster and court photo viewers' buttons: each original marked data-gbtn gets a glass Button
+     mounted just before it and is hidden; a press on the glass clicks the original, so its own handlers (the viewer's
+     steps, the Discord invite's memory) and its link still do the work. A link's Button is named a link, and a
+     middle, Ctrl or Cmd press opens it in a new tab ---------- */
+  import React from "react";
+  import { createRoot } from "react-dom/client";
+  import { Button } from "glisse";
+  const h = React.createElement;
+  const arrow = (flip) => h("svg", { viewBox: "0 0 24 16", fill: "currentColor", "aria-hidden": true, className: flip ? "gbtn__flip" : undefined },
+    h("path", { d: "M0 7h19.3l-5.6-5.6L15.5 0 24 8l-8.5 8-1.8-1.4L19.3 9H0z" }));
+  const cross = h("svg", { viewBox: "0 0 16 16", fill: "none", stroke: "currentColor", strokeWidth: 1.7, strokeLinecap: "round", "aria-hidden": true },
+    h("path", { d: "M3.5 3.5l9 9M12.5 3.5l-9 9" }));
+  const trail = h("svg", { key: "trail", viewBox: "0 0 24 16", fill: "currentColor", "aria-hidden": true },
+    h("path", { d: "M0 7h19.3l-5.6-5.6L15.5 0 24 8l-8.5 8-1.8-1.4L19.3 9H0z" }));   // the arrow after a label
+  const DISCORD = "#5865F2";
+  const narrow = matchMedia("(max-width:600px)");
+  // the label, in a span that sets it a little lower: Libron's ink sits about 2px above the middle of the line
+  const words = (t) => h("span", { key: "t", className: "gbtn__t" }, t);
+  for (const el of document.querySelectorAll("[data-gbtn]")) {
+    const kind = el.dataset.gbtn, link = el.tagName === "A";
+    const mount = document.createElement("span");
+    mount.className = "gbtn gbtn--" + kind + (el.classList.contains("lb__ui") ? " lb__ui" : "");
+    mount.setAttribute("data-theme", "dark");
+    el.before(mount);
+    // a new tab for a middle, Ctrl or Cmd press on a link; the original hears it as a middle click (the invite counts it)
+    const aside = () => { window.open(el.href, "_blank", "noopener"); el.dispatchEvent(new MouseEvent("auxclick", { button: 1 })); };
+    const onClick = (e) => { if (link && (e.ctrlKey || e.metaKey || e.shiftKey)) aside(); else el.click(); };
+    const onAuxClick = (e) => { if (link && e.button === 1) { e.preventDefault(); aside(); } };
+    // a middle press on a button would start the page's autoscroll (and no auxclick would come), as it never does on a link
+    const onMouseDown = (e) => { if (link && e.button === 1) e.preventDefault(); };
+    // read afresh at every draw: the original's own script may change its words or its state (All posters, Fill)
+    const props = () => {
+      const label = el.textContent.trim(), named = el.getAttribute("aria-label");
+      const p = { size: "lg", onClick, onAuxClick, onMouseDown, role: link ? "link" : undefined,
+        "aria-expanded": el.getAttribute("aria-expanded") ?? undefined, "aria-controls": el.getAttribute("aria-controls") ?? undefined,
+        "aria-pressed": el.getAttribute("aria-pressed") ?? undefined };
+      if (kind === "close") return { ...p, icon: cross, "aria-label": named };
+      if (kind === "prev") return { ...p, icon: arrow(true), "aria-label": named };
+      if (kind === "next-icon") return { ...p, icon: arrow(false), "aria-label": named };
+      // the court viewer's Close: the cross alone on phones, so the court's name keeps the room beside it
+      if (kind === "close-text" && narrow.matches) return { ...p, icon: cross, "aria-label": label };
+      if (kind === "close-text") return { ...p, icon: cross, children: words(label) };
+      if (kind === "plain") return { ...p, children: words(label) };
+      // Fill screen, filled in the accent while it is on
+      if (kind === "fill") return { ...p, ...(el.getAttribute("aria-pressed") === "true" ? { variant: "filled", tint: "var(--accent)" } : {}), children: words(label) };
+      // the header's way home is the arrow alone on phones, where the logo and the Navigation pill leave it no room
+      if (kind === "back" && el.closest(".hud") && narrow.matches) return { ...p, icon: arrow(true), "aria-label": label };
+      if (kind === "back") return { ...p, icon: arrow(true), children: words(label) };
+      if (kind === "primary") return { ...p, variant: "filled", tint: "#A900C9", children: [words(label), trail] };
+      if (kind === "discord") {
+        // solid Discord blue until it has been pressed, then glass with a Discord-blue label (remembered by block 6)
+        const joined = el.classList.contains("is-joined");
+        return { ...p, variant: joined ? "glass" : "filled", tint: joined ? "#8C96FF" : DISCORD, children: [words(label), trail] };
+      }
+      return { ...p, children: [words(label), trail] };   // next, and an outside link (Gallagh's page)
+    };
+    const root = createRoot(mount);
+    // shown only while the original would be (All posters stays hidden until there are more than twelve)
+    const draw = () => { mount.style.display = el.hidden ? "none" : ""; root.render(h(Button, props())); };
+    draw();
+    new MutationObserver(draw).observe(el, { attributes: true, attributeFilter: ["class", "hidden", "aria-pressed", "aria-expanded", "aria-label"],
+      childList: true, characterData: true, subtree: true });
+    if (el.closest(".hud") || kind === "close-text") narrow.addEventListener("change", draw);
+    // the original goes once its Button is there
+    const swap = () => { if (mount.querySelector("button")) el.classList.add("is-glissed"); else requestAnimationFrame(swap); };
+    swap();
+  }
+</script>
+<script type="module">
+  /* ---------- 22. the photos' depth: img-auto-parallax (img-auto-parallax.vercel.app, MIT, by Anthony Fu). Every photo
+     marked data-depth (the court and staff tiles and their prints, the poster wall, the bar's pictures) becomes an
+     <img-auto-parallax>: a depth model (FastDepth, bundled, run on the reader's graphics card) estimates how near each
+     pixel is, and the foreground shifts over the background as the pointer moves over it (data-depth="doc": anywhere on
+     the page), or with the phone's tilt. Only where WebGPU is available and motion is welcome: otherwise, and if the
+     download fails, the photos stay plain pictures. The model and each photo's depth map are kept in the browser, so a
+     second visit skips the estimate ---------- */
+  const photos = [...document.querySelectorAll("img[data-depth]")];
+  if (photos.length && "gpu" in navigator && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    try {
+      const m = await import("https://cdn.jsdelivr.net/npm/img-auto-parallax-cdn@0.3.3/dist/index.mjs");
+      m.configure({ model: "fastdepth", cacheModel: "cache-api", cacheDepthMap: "indexeddb" });
+      m.defineImgAutoParallax();
+      await customElements.whenDefined("img-auto-parallax");
+      let tiles = 0;
+      for (const img of photos) {
+        const el = document.createElement("img-auto-parallax");
+        for (const a of img.attributes) if (a.name !== "data-depth") el.setAttribute(a.name, a.value);
+        if (img.getAttribute("data-depth") === "doc") el.setAttribute("trigger-hover-target", "document");
+        // a court or staff tile's picture lies behind its name and takes no pointer of its own: it follows the pointer
+        // over the whole tile
+        const tile = img.closest(".court__pic") && img.closest("summary");
+        if (tile) { tile.setAttribute("data-depth-tile", String(++tiles)); el.setAttribute("trigger-hover-target", `[data-depth-tile="${tiles}"]`); }
+        // a profile's prints wait until it is opened (they are lazy in the closed profile), so their depth is estimated then
+        if (img.closest(".court__print")) el.setAttribute("loading", "lazy");
+        el.setAttribute("data-depth-on", "");
+        img.replaceWith(el);
+      }
+    } catch (e) { console.warn("img-auto-parallax unavailable, the photos stay plain:", e); }
+  }
 </script>
 </body>
 </html>
