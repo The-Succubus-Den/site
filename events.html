@@ -23,12 +23,129 @@
 <link rel="preload" href="fonts/CormorantGaramond-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="logo/favicon-64.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="logo/apple-touch-icon.png">
-<!-- Bebas Neue and IBM Plex Mono still come from Google Fonts; the preconnects open both of its hosts early -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <!-- on the main page the build puts the intro's first-paint check here (INTRO_HEAD in parts/build.py); other pages get nothing -->
 <style>
+/* bebas-neue-latin-ext-400-normal */
+@font-face {
+  font-family: 'Bebas Neue';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("fonts/bebas-neue-latin-ext-400-normal.woff2") format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* bebas-neue-latin-400-normal */
+@font-face {
+  font-family: 'Bebas Neue';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("fonts/bebas-neue-latin-400-normal.woff2") format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* ibm-plex-mono-cyrillic-ext-400-normal */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("fonts/ibm-plex-mono-cyrillic-ext-400-normal.woff2") format('woff2');
+  unicode-range: U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;
+}
+
+/* ibm-plex-mono-cyrillic-400-normal */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("fonts/ibm-plex-mono-cyrillic-400-normal.woff2") format('woff2');
+  unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+
+/* ibm-plex-mono-vietnamese-400-normal */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("fonts/ibm-plex-mono-vietnamese-400-normal.woff2") format('woff2');
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+
+/* ibm-plex-mono-latin-ext-400-normal */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("fonts/ibm-plex-mono-latin-ext-400-normal.woff2") format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* ibm-plex-mono-latin-400-normal */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("fonts/ibm-plex-mono-latin-400-normal.woff2") format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* ibm-plex-mono-cyrillic-ext-500-normal */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url("fonts/ibm-plex-mono-cyrillic-ext-500-normal.woff2") format('woff2');
+  unicode-range: U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;
+}
+
+/* ibm-plex-mono-cyrillic-500-normal */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url("fonts/ibm-plex-mono-cyrillic-500-normal.woff2") format('woff2');
+  unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+
+/* ibm-plex-mono-vietnamese-500-normal */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url("fonts/ibm-plex-mono-vietnamese-500-normal.woff2") format('woff2');
+  unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;
+}
+
+/* ibm-plex-mono-latin-ext-500-normal */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url("fonts/ibm-plex-mono-latin-ext-500-normal.woff2") format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* ibm-plex-mono-latin-500-normal */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url("fonts/ibm-plex-mono-latin-500-normal.woff2") format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+
   /* Cormorant Garamond (OFL) for headings and wordmarks: the Google Fonts files, self-hosted in fonts/ and preloaded, so
      the heading face needs no third-party request. Its own metrics sit the capitals well inside the line box, so it needs no
      ascent/descent overrides and renders the same in Safari (which ignores them) as in Chrome. Two subsets: latin and latin-ext */
@@ -76,7 +193,7 @@
     --ease:cubic-bezier(.16,1,.3,1);
     --ease-io:cubic-bezier(.77,0,.18,1);
   }
-  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-bottom:76px}   /* smooth anchor scrolling; focused elements and anchors stop above the corner Aethernet button */
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-bottom:76px}   /* smooth anchor scrolling; focused elements and anchors stop above the corner Site Index button */
   body{margin:0;background:var(--ground);color:var(--pale);font:400 var(--fs-body)/1.55 var(--text);overflow-x:hidden;
     -webkit-font-smoothing:antialiased}
   body.is-locked{overflow:hidden}
@@ -115,7 +232,7 @@
   /* the services and casino pages sit darker: Deep Violet and Magenta each mixed half-and-half with Midnight Purple,
      so the hue stays and the field deepens (Pearl type: 13.1:1 and 9.1:1). The NSFW services card keeps full Magenta */
   .services.violet{background:#4D007C}
-  .casino.red{background:#8E0060}
+  .casino.red,.achievements.red{background:#8E0060}   /* Achievements shares Gamba's Magenta, so its heading reads the same */
   /* on the coloured fields the Hot Pink accent loses contrast (2.7:1 on Deep Violet), so it becomes full Pearl there; on
      Magenta the muted ink becomes full Pearl too. On Deep Violet the muted ink stays, at 5.8:1 */
   .violet{--accent:var(--pale-bright)}
@@ -133,9 +250,6 @@
   .light .pill{border-color:var(--line-dark);color:var(--ground)}
   .light .pill:hover,.light .pill:focus-visible{background:var(--ground);color:var(--pale);border-color:var(--ground)}
   .light .pill--solid{background:var(--ground);color:var(--pale);border-color:var(--ground)}
-  /* the Discord invite on the main page, in Discord blue: white on #5865F2 is 4.6:1, and the darker hover 6.4:1 */
-  .pill--discord,.light .pill--discord{background:#5865F2;color:#FFFFFF;border-color:#5865F2}
-  .pill--discord:hover,.pill--discord:focus-visible,.light .pill--discord:hover{background:#4752C4;border-color:#4752C4;color:#FFFFFF}
   .light .pill--solid:hover{background:transparent;color:var(--ground);border-color:var(--ground)}
   .pill__arrow{width:13px;height:9px;flex:none;fill:currentColor}
 
@@ -243,9 +357,10 @@
   @media (max-width:900px){ .lost__rooms ul{grid-template-columns:repeat(2,minmax(0,1fr))} }
   @media (max-width:560px){ .lost__rooms ul{grid-template-columns:1fr} }
   .hud__mark{line-height:0}   /* the header link is the logo alone; its name is in aria-label */
-  /* the hero's Aethernet button (main page only), centred under the wordmark: a glossy Magenta-to-Electric-Purple pill */
-  .hud__menu{position:relative;z-index:4;display:inline-flex;align-items:center;justify-content:center;align-self:center;gap:11px;
-    margin-top:clamp(14px,2.2vh,28px);font-family:var(--mono);font-size:clamp(14px,1.35vw,19px);
+  /* the hero's Site Index button (main page only), at the top right under the Lifestream box: a glossy
+     Magenta-to-Electric-Purple pill */
+  .hud__menu{position:relative;z-index:4;display:inline-flex;align-items:center;justify-content:center;gap:11px;
+    margin-top:2px;font-family:var(--mono);font-size:clamp(14px,1.35vw,19px);
     font-weight:500;letter-spacing:.16em;text-transform:uppercase;padding:14px 30px;color:var(--pale-bright);
     background:linear-gradient(180deg,rgba(230,0,114,.9),rgba(169,0,201,.94));
     border:1px solid rgba(255,255,255,.4);border-radius:100px;isolation:isolate;
@@ -254,6 +369,9 @@
     transition:background .3s,border-color .3s,box-shadow .3s}
   /* it stays in the hero; the script fades it out (inline opacity) as it nears the top edge, then hides it */
   .hud__menu.is-away{visibility:hidden}
+  /* while the menu is open it steps out of the way, as the corner button does: blurred behind the glass at the top right
+     it read as a pink glow behind the first row */
+  body.is-locked .hud__menu{opacity:0!important;transition:opacity .3s}
   /* the gloss: a white sheen across the top of the pill that fades out by its middle */
   .hud__menu::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
     background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.03) 26%,rgba(255,255,255,0) 44%)}
@@ -268,7 +386,7 @@
   .hud__menu[aria-expanded="true"] svg{transform:rotate(90deg)}   /* the grid icon turns a quarter while the menu is open */
   .hud__menu span{position:relative}
 
-  /* the corner Aethernet button, parked bottom right on every page. On the main page it fades in once the hero's button
+  /* the corner Site Index button, parked bottom right on every page. On the main page it fades in once the hero's button
      has left the screen and fades out when it comes back; elsewhere it is always on. The script only toggles .is-on */
   /* the same glossy pill as the hero's button, parked --park from the corner and clear of the iPhone home bar; hidden
      until .is-on */
@@ -296,9 +414,9 @@
   /* while the menu panel or the court photo viewer is open, the corner button steps out of the way */
   body.is-locked .menubar{opacity:0;pointer-events:none}
 
-  /* the Aethernet menu: the editorial full-screen sheet (after aimran.es's Editorial fullscreen menu). A pane of lightly
+  /* the Site Index menu: the editorial full-screen sheet (after aimran.es's Editorial fullscreen menu). A pane of lightly
      Midnight-tinted glass over the whole site, so the page stays in view behind it, blurred. It opens as a circle that
-     grows out of whichever Aethernet button
+     grows out of whichever Site Index button
      was pressed (the script sets --ox/--oy) and shrinks back into it; the pages are set large in Cormorant on the right,
      numbered at the right edge, and rise one after another; hovering or focusing one dims the rest; the current page is
      Hot Pink italic. The game's copyright notice fades in last along a hairline at the foot, also on the
@@ -320,10 +438,10 @@
   @media (max-width:760px){ .panel{--glass-a:.62;--glass-b:.76} }
   @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){ .panel{--glass-a:.9;--glass-b:.94} }
   .panel > nav{margin-top:auto}   /* the list sits at the foot of the sheet, and the top stays reachable when it scrolls */
-  /* the toggle: an outlined pill whose label rolls from Menu to Close while its two lines cross into an X. It sits centred
-     where the menu opened from, on the Aethernet button that was pressed (--ox/--oy). Fixed and filled, so on a
+  /* the toggle: an outlined pill labelled Close whose two lines cross into an X. It sits centred
+     where the menu opened from, on the Site Index button that was pressed (--ox/--oy). Fixed and filled, so on a
      short phone where the sheet scrolls, the rows pass under it rather than through it */
-  .panel__close{position:fixed;left:var(--ox);top:var(--oy);translate:-50% -50%;z-index:3;display:inline-flex;align-items:center;
+  .panel__close{position:fixed;left:var(--ox);top:var(--cy,var(--oy));translate:-50% -50%;z-index:3;display:inline-flex;align-items:center;
     gap:11px;height:44px;padding:0 15px 0 18px;border-radius:100px;background:var(--ground);border:1px solid rgba(255,255,255,.24);
     color:var(--pale);font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;
     cursor:pointer;transition:border-color .5s,transform .2s}
@@ -331,10 +449,8 @@
   .panel__close:active{transform:scale(.94)}
   /* on phones it sits at the foot of the screen, centred, wherever the menu opened from */
   @media (max-width:760px){ .panel__close{left:50%;top:auto;bottom:calc(16px + env(safe-area-inset-bottom));translate:-50% 0} }
-  .panel__roll{display:block;height:16px;overflow:hidden;text-align:left}
-  .panel__roll span,.panel__x i{transition:transform .55s cubic-bezier(.34,1.5,.64,1) .3s}
-  .panel__roll span{display:block;line-height:16px}
-  .panel.is-open .panel__roll span{transform:translateY(-16px)}
+  .panel__lbl{display:block;line-height:16px}
+  .panel__x i{transition:transform .55s cubic-bezier(.34,1.5,.64,1) .3s}
   .panel__x{position:relative;display:grid;place-items:center;width:16px;height:12px}
   .panel__x i{position:absolute;width:16px;height:1.5px;border-radius:2px;background:currentColor;transform:translateY(-3px)}
   .panel__x i + i{transform:translateY(3px)}
@@ -351,7 +467,7 @@
   .panel.is-open .panel__list a{transform:none;transition:transform .7s var(--e-out) calc(.28s + var(--i,0) * .06s),opacity .3s}
   .panel__list a::before{content:counter(room,decimal-leading-zero);width:22px;flex:none;font-family:var(--mono);font-size:11px;
     letter-spacing:.06em;text-align:right;opacity:.6}   /* Pearl at .6 on Midnight, about 7:1 */
-  .panel__list b{font-family:var(--display);font-weight:400;font-size:min(clamp(34px,6.4vw,92px),6vh);line-height:1.05;
+  .panel__list b{font-family:var(--display);font-weight:400;font-size:calc(min(clamp(34px,6.4vw,92px),6vh) * var(--rowk,1));line-height:1.05;
     letter-spacing:-.02em;transition:transform .5s var(--e-out)}
   /* each page's tag (Menu, Succubi, Casino…), small, right after its name, then the arrow */
   .panel__list span{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
@@ -365,10 +481,6 @@
   /* the glass lets a pale page through (Rooms, Services), so every row carries a soft Midnight halo of its own: it keeps
      the Hot Pink current page above 3:1 and the Pearl rows high without darkening the rest of the pane */
   .panel__list a{text-shadow:0 0 2px rgba(53,0,79,.9),0 0 8px rgba(53,0,79,.9),0 0 22px rgba(53,0,79,.85)}
-  /* and the current page's name sits on a soft Midnight cloud of its own, fading out before the row's edges: unseen over
-     the dark pages, it is what holds Hot Pink at 3:1 when a pale page shows through */
-  .panel__list a[aria-current="page"] b{padding:0 .3em;margin:0 -.3em;
-    background:radial-gradient(farthest-side at 50% 56%,rgba(53,0,79,.96),rgba(53,0,79,.92) 55%,rgba(53,0,79,.5) 82%,rgba(53,0,79,0))}
   /* the left-hand side: a screenshot of the page under the pointer or keyboard focus, rising into place; wide screens
      with a pointer only (from 1100px the rows never reach it), and sized by the screen's height too so it clears the
      Close pill and the foot */
@@ -379,8 +491,8 @@
     box-shadow:0 30px 80px -30px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.14);opacity:0;transform:translateY(16px) scale(.97);
     transition:opacity .35s var(--e-out),transform .6s var(--e-out)}
   .panel__peek img.is-on{opacity:1;transform:none}
-  /* the foot: the game's copyright notice, packed right along a hairline; it fades in last */
-  .panel__foot{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:flex-end;text-align:right;gap:14px clamp(20px,4vw,56px);
+  /* the foot: the game's copyright notice, packed left along a hairline (the right is the Close pill's); it fades in last */
+  .panel__foot{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:flex-start;text-align:left;gap:14px clamp(20px,4vw,56px);
     margin-top:clamp(22px,4vh,40px);padding-top:16px;border-top:1px solid var(--line);
     opacity:0;transform:translateY(8px);transition:opacity 0s linear .75s,transform 0s linear .75s}
   .panel.is-open .panel__foot{opacity:1;transform:none;transition:opacity .4s ease .94s,transform .4s ease .94s}
@@ -482,7 +594,11 @@
   .copy__lbl > span + span{opacity:0;color:#FF7AB8}
   .copy__btn.is-copied .copy__lbl > span:first-child{opacity:0}
   .copy__btn.is-copied .copy__lbl > span + span{opacity:1}
-  @media (max-width:760px){ .hero__where{align-items:flex-start} }
+  /* the Lifestream box with its label to the left */
+  .hero__ls{display:flex;align-items:center;gap:8px 12px}
+  .hero__lslbl{font-family:var(--mono);font-size:var(--fs-mono);letter-spacing:.13em;color:var(--pale);
+    text-shadow:0 0 2px rgba(0,0,0,.5),0 0 10px rgba(0,0,0,.7),0 0 26px rgba(0,0,0,.55)}
+  @media (max-width:760px){ .hero__where{align-items:flex-start} .hero__ls{flex-wrap:wrap} }   /* on phones the label sits over the box when it must */
   /* the address line at the top right of the hero, in mono */
   .hero__line{display:flex;flex-wrap:wrap;gap:6px 22px;font-family:var(--mono);font-size:var(--fs-mono);letter-spacing:.13em;text-transform:uppercase;text-wrap:balance;text-shadow:0 1px 14px rgba(20,0,32,.6)}
   .hero__what{font-family:var(--text);font-size:clamp(18px,1.4vw,21px);line-height:1.3;letter-spacing:0;text-transform:none;
@@ -492,9 +608,9 @@
   /* the opening hours under the opening sentence, written in the reader's own time zone and day by the hours module */
   .hero__hours{margin-top:10px;font-family:var(--display);font-variant-numeric:lining-nums;font-size:clamp(22px,1.9vw,29px);
     line-height:1.1;letter-spacing:.005em;color:var(--pale)}
-  /* the Discord invite, centred under the Aethernet button */
-  .hero__discord{position:relative;z-index:4;align-self:center;margin-top:12px;
-    font-size:clamp(12px,1vw,14px);letter-spacing:.12em;padding:13px 24px 12px}
+  /* the Discord invite, centred under the wordmark */
+  .hero__discord{position:relative;z-index:4;align-self:center;
+    margin-top:clamp(14px,2.2vh,28px);font-size:clamp(12px,1vw,14px);letter-spacing:.12em;padding:13px 24px 12px}
   .hero__discord .pill__arrow{width:15px;height:10px}
   /* solid Discord blue (4.6:1 for the label) with a soft blue glow; once clicked, the fill goes and it drops back to
      Discord-blue type on black, remembered in the browser. The :hover pairs pin the colours on touch screens, where a
@@ -515,41 +631,40 @@
     .hero__ui{flex-direction:column;align-items:flex-start;gap:12px}
   }
 
-  /* ---------- the welcome ticker, along the hero's foot ----------
-     A Pearl strip carrying the welcome in the text face and the list of what's on in mono. It runs slowly right to
-     left (transform only, so the compositor does it); hover, focus or the pause button stops it. Under reduced motion
-     it stands still and scrolls by hand */
-  .ticker{position:relative;z-index:4;display:flex;align-items:stretch;flex:none;
-    margin:0 calc(-1 * var(--gutter)) calc(-1 * var(--gutter));height:clamp(44px,5.4vh,54px);
-    background:var(--pale);color:var(--ground);box-shadow:0 -10px 30px rgba(13,0,20,.35)}
+  /* ---------- the welcome banner, along the hero's foot ----------
+     A black strip carrying the welcome in the text face and the list of what's on in mono, in one centred line, dim white
+     lit by the Services heading's spotlight (.spot). The script sizes the line to the strip (--tfs, 12-18px); where one
+     line would come out smaller than that it adds .is-wrap and the list drops to a second line */
+  .ticker{position:relative;z-index:4;display:flex;align-items:center;justify-content:center;flex:none;
+    margin:0 calc(-1 * var(--gutter)) calc(-1 * var(--gutter));min-height:clamp(44px,5.4vh,54px);
+    padding:10px var(--gutter);background:#000;color:#FFFFFF;box-shadow:0 -10px 30px rgba(13,0,20,.35)}
   .ticker:focus{outline:none}   /* the main page's skip link lands here (tabindex -1), so it takes focus without a ring */
-  /* the moving text fades out at both ends of the strip */
-  .ticker__view{flex:1 1 auto;min-width:0;overflow:hidden;display:flex;align-items:center;
-    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 clamp(16px,3vw,48px),#000 calc(100% - clamp(16px,3vw,48px)),transparent 100%);
-    mask-image:linear-gradient(90deg,transparent 0,#000 clamp(16px,3vw,48px),#000 calc(100% - clamp(16px,3vw,48px)),transparent 100%)}
-  .ticker__track{display:flex;flex:none;width:max-content;will-change:transform}
-  .ticker__set,.ticker__group{display:flex;flex:none;align-items:center;white-space:nowrap}
-  /* the script sets .is-running once the loop is built, and --tdur so the pace stays the same at every width */
-  .ticker.is-running .ticker__track{animation:tickerRun var(--tdur,60s) linear infinite}
-  .ticker.is-paused .ticker__track,.ticker:focus-within .ticker__track{animation-play-state:paused}
-  @media (hover:hover){ .ticker:hover .ticker__track{animation-play-state:paused} }
-  @keyframes tickerRun{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
-  .ticker__text{font-family:var(--text);font-size:clamp(16px,1.2vw,18px);line-height:1}
-  .ticker__mono{font-family:var(--mono);font-size:var(--fs-mono);letter-spacing:.14em;text-transform:uppercase}
-  /* the small Hot Pink diamonds between the welcome and the list */
-  .ticker__sep{display:block;flex:none;width:7px;height:7px;margin:0 clamp(18px,2.2vw,34px);background:var(--red);transform:rotate(45deg)}
-  .ticker__toggle{flex:none;display:grid;place-items:center;width:clamp(44px,5.4vh,54px);padding:0;border:0;
-    border-left:1px solid var(--line-dark);background:transparent;color:var(--ground);cursor:pointer}
-  .ticker__toggle svg{width:13px;height:13px;fill:currentColor}
-  .ticker__toggle:hover{background:rgba(53,0,79,.07)}
-  .ticker__toggle:focus-visible{outline:2px solid var(--violet-ink);outline-offset:-4px}
-  /* the toggle shows the pause icon while the ticker runs and the play icon while it is paused */
-  .ticker__play,.ticker.is-paused .ticker__pause{display:none}
-  .ticker.is-paused .ticker__play{display:block}
-  @media (prefers-reduced-motion:reduce){
-    .ticker__view{overflow-x:auto;-webkit-mask-image:none;mask-image:none;padding:0 var(--gutter);scrollbar-width:none}
-    .ticker__view::-webkit-scrollbar{display:none}
-    .ticker__toggle{display:none}
+  .ticker__view{flex:1 1 auto;min-width:0;margin:0;max-width:none;display:block;text-align:center;white-space:nowrap;font-size:var(--tfs,16px);line-height:1.3}
+  .ticker .spot{color:rgba(255,255,255,.62)}   /* dim white under the light, as Services is on its violet */
+  .ticker__text{font-family:var(--text);font-size:1em}
+  /* the list of what's on, after the welcome, between two small Hot Pink diamonds */
+  .ticker__mono{display:inline-flex;align-items:center;gap:.9em;margin-left:.9em;font-family:var(--mono);font-size:.72em;letter-spacing:.14em;
+    text-transform:uppercase;line-height:1.4;vertical-align:.08em}
+  /* too narrow for one readable line: the welcome wraps, balanced, and the list takes the line under it */
+  .ticker.is-wrap .ticker__view{white-space:normal;font-size:clamp(15px,1.15vw,18px)}
+  .ticker.is-wrap .ticker__text{text-wrap:balance}
+  .ticker.is-wrap .ticker__mono{display:flex;justify-content:center;margin:5px 0 0;font-size:var(--fs-mono);text-wrap:balance}
+  .ticker__mono::before,.ticker__mono::after{content:"";flex:none;width:6px;height:6px;background:var(--red);transform:rotate(45deg)}
+  /* phones: the list on one line, without the diamonds, and the strip kept low so the hero still fits the screen */
+  @media (max-width:760px){
+    .ticker{padding:8px var(--gutter)}
+    .ticker.is-wrap .ticker__view{font-size:14px;line-height:1.25}
+    .ticker.is-wrap .ticker__mono{font-size:10px;letter-spacing:.05em;margin-top:3px}
+    .ticker__mono::before,.ticker__mono::after{display:none}
+  }
+  /* phones: the Site Index button a size down under the Lifestream box, and the logo allowed a little smaller, so the
+     extra row it makes at the top does not push the banner off the screen */
+  @media (max-width:760px){
+    .hero__where{gap:8px}
+    .hud__menu{font-size:13px;padding:10px 20px;gap:9px}
+    .hud__menu svg{width:13px;height:13px}
+    .hero__logo{min-height:clamp(90px,15vh,340px)}
+    .hero__lockup{margin-bottom:24px}
   }
 
   /* ---------- shared section layout: padding, and the heading row with the title left and the intro right ---------- */
@@ -641,6 +756,8 @@
     -webkit-mask-image:radial-gradient(var(--sr,400px) at var(--sx,50%) var(--sy,36%),#000 20%,transparent 75%);
     mask-image:radial-gradient(var(--sr,400px) at var(--sx,50%) var(--sy,36%),#000 20%,transparent 75%)}
   .spot__ink{color:transparent;background-image:linear-gradient(100deg,var(--accent),#FFFFFF);-webkit-background-clip:text;background-clip:text}
+  /* Upcoming and Previous events are lit in Pearl, as Services, Gamba and Rooms are (their sections set --accent to Pearl) */
+  .events .spot,.upcoming .spot{--accent:var(--pale-bright)}
   /* Prism: a pale spectrum flowing through the letters, with red and blue fringes that split toward the pointer */
   @keyframes prismFlow{from{background-position:0 0,0 0}to{background-position:0 0,-200% 0}}
   .prism .mask > span{color:transparent;-webkit-background-clip:text;background-clip:text;
@@ -668,16 +785,25 @@
   .sig__f{clip-path:inset(-50% var(--sigf,-5%) -50% -5%)}
   .sig.is-writing .sig__f{opacity:0}
   .sig.is-flourish .sig__f{opacity:1;transition:opacity .15s ease-out,clip-path .6s ease-in-out}
+  /* Courts and Staff also carry the Services heading's spotlight: the word sits in the same dim Pearl and a Pearl light
+     moves over it. The lit copy is the word alone (no second flourish), written out by the same --sig mask */
+  .sig.spot{--accent:var(--pale-bright);color:rgba(255,255,255,.62)}
 
   /* ---------- courts (and the staff on the House page): a grid of names, each opening into a full profile ---------- */
   .courts{position:relative;padding:clamp(40px,5vh,64px) var(--gutter) clamp(70px,10vh,110px)}
+  /* the Courts heading and its picture are capped by the screen's height too, so the first row of tiles is in view on
+     load on a short laptop screen (1280x720) as well */
+  .courts .letters > .sig{font-size:min(clamp(84px,12vw,210px),17vh)}
   .letters{position:relative;z-index:2;margin-bottom:clamp(20px,3.5vh,44px)}
   /* the grid of names. A tile shows the name and tag; its one picture rises into place under the pointer (or focus),
      the way the menu's page previews do, and simply shows on touch screens. Opening a tile leaves it in its cell: its
      profile (the .court__wrap after it) spans the whole row beneath the tile's row, and the dense flow puts the tiles
      after it back into the cells left in that row, so every tile keeps its place */
-  .court-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:clamp(10px,1.4vw,20px);
-    grid-auto-flow:row dense}
+  /* the space between rows is each tile's own padding, not a row gap: a gap would stand around a closing profile until
+     it is hidden, then snap shut. --cgap is that space; the last row's padding is taken back by the margin */
+  .court-list{--cgap:clamp(10px,1.4vw,20px);display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));
+    gap:0 var(--cgap);grid-auto-flow:row dense;margin-bottom:calc(-1 * var(--cgap))}
+  .court{padding-bottom:var(--cgap)}
   .court summary{list-style:none;cursor:pointer;position:relative;display:flex;flex-direction:column;justify-content:flex-end;
     gap:7px;aspect-ratio:4/5;padding:clamp(14px,1.4vw,20px);border-radius:14px;overflow:hidden;isolation:isolate;
     background:linear-gradient(160deg,rgba(101,0,168,.5),rgba(53,0,79,.2));box-shadow:inset 0 0 0 1px var(--line);
@@ -685,7 +811,7 @@
   .court summary::-webkit-details-marker{display:none}
   .court summary:hover,.court summary:focus-visible{box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
   .court__pic{position:absolute;inset:0;z-index:-1;pointer-events:none}
-  .court__pic img{width:100%;height:100%;object-fit:cover;object-position:center 30%;opacity:0;transform:translateY(16px) scale(.97);
+  .court__pic img{width:100%;height:100%;object-fit:cover;object-position:center 30%;opacity:0;transform:scale(1.08);
     transition:opacity .35s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1)}
   /* a scrim under the name so it reads over the picture */
   .court__pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,0,39,0) 28%,rgba(26,0,39,.94) 70%);
@@ -722,14 +848,16 @@
   .court[open]:not(.is-closing) + .court__wrap{grid-template-rows:1fr}
   .court.is-closing + .court__wrap{grid-template-rows:0fr;transition-duration:.34s}
   .court__body{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(22px,4vw,60px);
-    padding:clamp(18px,2.4vw,30px) 0 0 clamp(18px,3vw,34px);
+    padding:0 0 0 clamp(18px,3vw,34px);
     /* the closed row clips its content, repaints stay inside the card, and the fade runs on the compositor */
     overflow:hidden;min-height:0;contain:layout paint;
     opacity:0;transform:translateY(-9px);will-change:opacity,transform;
     transition:opacity .26s var(--ease),transform .46s cubic-bezier(.33,.8,.28,1)}
   .court[open]:not(.is-closing) + .court__wrap .court__body{opacity:1;transform:none;transition-delay:.05s,0s}
-  /* the gap below an open profile is content, not padding: padding would survive the 0fr row */
-  .court__body::after{content:"";grid-column:1/-1;height:clamp(30px,5vh,60px)}
+  /* the space above and below an open profile is content, not padding: padding would survive the 0fr row and leave
+     the closing row stuck a few pixels open (the space below also stands in for the row gap the list no longer has) */
+  .court__body > *{margin-top:clamp(18px,2.4vw,30px)}
+  .court__body::after{content:"";grid-column:1/-1;height:calc(clamp(30px,5vh,60px) + var(--cgap))}
   .court__body--solo{grid-template-columns:minmax(0,62ch)}
   .court__quote{font-size:clamp(19px,1.75vw,26px);line-height:1.4;font-style:italic;max-width:34ch;margin-bottom:clamp(24px,4vh,40px)}
   /* the fact sheet: labels in a mono column on the left, answers on the right; one column under 560px */
@@ -771,6 +899,7 @@
   @media (max-width:900px){
     .court__body{grid-template-columns:1fr;padding-left:0}
     .court__plate{order:-1}
+    .court__body > :not(.court__plate){margin-top:0}   /* one column: only the photos, now first, keep the space above */
     .court__shot{--pw:min(200px,30cqw)}
   }
   @media (max-width:560px){ .court-list{grid-template-columns:repeat(2,minmax(0,1fr))} .court__name{font-size:24px} .court__tease{font-size:10.5px} }
@@ -795,10 +924,45 @@
   .game code,.casino .lead code{font-family:var(--mono);font-size:.86em;background:rgba(255,255,255,.14);padding:1px 5px;white-space:nowrap}
   @media (max-width:820px){.luck,.games{grid-template-columns:1fr}}
 
+  /* ---------- achievements: an honours board on the Magenta field, set like Gamba (its heading is Gamba's: plain words
+     under the spotlight). Three columns of entries, each under a hairline: a Pearl diamond, the name in Cormorant, what
+     earns it, and its tier in mono. Placeholder copy for now ---------- */
+  /* the heading is Gamba's size, but "Achievements." is twice "Gamba.": it takes the full width with the line under it,
+     and on narrow screens it is sized to the screen so it never runs past the edge */
+  .achievements .sec__head{grid-template-columns:minmax(0,1fr);gap:clamp(16px,2.4vh,28px)}
+  .achievements .sec__head h2{font-size:min(var(--fs-mega),10.6vw);white-space:nowrap}
+  .achievements .lead{max-width:52ch}
+  .ach__label{margin:clamp(10px,2vh,24px) 0 14px;font-weight:400;opacity:.82}
+  .ach{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(26px,4vw,64px)}
+  .ach__item{position:relative;display:flex;flex-direction:column;gap:10px;padding:clamp(22px,2.8vw,36px) 0 clamp(26px,3.2vw,40px);
+    border-top:1px solid var(--line)}
+  /* the mark: a small Pearl diamond outline that fills as the entry is hovered */
+  .ach__mark{width:12px;height:12px;border:1px solid var(--pale-bright);transform:rotate(45deg);margin:2px 0 8px 2px;
+    transition:background-color .35s var(--ease),transform .5s var(--ease)}
+  .ach__item:hover .ach__mark{background:var(--pale-bright);transform:rotate(225deg)}
+  .ach__name{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(28px,2.6vw,40px);line-height:1.05}
+  .ach__what{margin:0;font-size:16px;line-height:1.55;max-width:36ch}
+  .ach__tier{margin:auto 0 0;padding-top:6px;color:var(--pale-bright);opacity:.78}
+  @media (max-width:980px){ .ach{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (max-width:600px){ .ach{grid-template-columns:minmax(0,1fr)} }
+  @media (prefers-reduced-motion:reduce){ .ach__mark{transition:none} .ach__item:hover .ach__mark{transform:rotate(45deg)} }
+
   /* ---------- the house: the staff, set like the courts (the .court rows above), then the DJs and the art credits ---------- */
-  .house-sec .sec__head h2{max-width:11ch;font-size:clamp(40px,5vw,84px)}
+  .house-sec .sec__head h2{max-width:11ch;font-size:min(clamp(40px,5vw,84px),7vh)}
+  /* the House page starts as close under the header as Courts does, so the first row of staff is in view on load */
+  .house-sec{padding-top:clamp(40px,5vh,64px)}
   .house__label{opacity:.7;margin:0 0 10px}
-  .sig.house__label{opacity:1;font-size:clamp(56px,6.4vw,112px);margin:0 0 clamp(8px,1.4vh,16px)}   /* Staff: the write-on without a flourish, smaller than Courts */
+  .sig.house__label{opacity:1;font-size:min(clamp(56px,6.4vw,112px),8vh);margin:0 0 clamp(8px,1.4vh,16px)}   /* Staff: the write-on without a flourish, smaller than Courts */
+  /* the house: the heading with its line beside it, then Staff, in one column */
+  .house__top{grid-template-columns:minmax(0,1fr);margin-bottom:clamp(16px,2.4vh,28px)}
+  /* the heading and its line share a row where they fit (the line after the heading, on its baseline), Staff under them */
+  .house__words{display:flex;flex-wrap:wrap;align-items:baseline;align-content:space-between;gap:clamp(10px,1.6vh,18px) clamp(16px,2vw,28px)}
+  .house__words > .house__label{flex-basis:100%}
+  .house-sec .house__words h2{max-width:none;white-space:nowrap}   /* "The House" on one line: two lines cost the tiles a row of height */
+  /* no padding on Staff: the spotlight's lit copy covers the heading's padding box, so padding would set the copy off
+     the word */
+  .house__words .house__label{margin:0;width:max-content}   /* the spotlight's copy is laid over the word's own width */
+  .house__words .lead{margin:0;max-width:30ch}
   /* DJs and WoL art: the mono label in Hot Pink, set as a heading over each column, level with each other */
   .djs__label{color:var(--accent);opacity:1;font-size:clamp(20px,1.9vw,28px);letter-spacing:.16em;margin:0 0 clamp(14px,2vh,22px)}
   .house{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start;margin-top:clamp(60px,9vh,100px)}
@@ -827,14 +991,11 @@
     .luck blockquote,.events__head h2{max-width:none}
   }
 
-  /* ---------- previous events: the heading, the link to the Upcoming page, and the poster wall ---------- */
+  /* ---------- previous events: the heading and the poster wall ---------- */
   .events{padding:clamp(56px,8vh,110px) var(--gutter) clamp(40px,6vh,70px);position:relative}
   .events__head{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(20px,4vw,60px);
     align-items:end;margin-bottom:clamp(34px,6vh,64px)}
-  /* the heading row's right column: the way to the Upcoming page */
-  .events__next{display:flex;flex-direction:column;align-items:flex-start;gap:12px;justify-self:end}
-  .events__next .mono{color:var(--mute);margin:0}
-  @media (max-width:900px){.events__head{grid-template-columns:1fr}.events__next{justify-self:start}}
+  @media (max-width:900px){.events__head{grid-template-columns:1fr}}
   .events__head h2{font-size:var(--fs-mega);max-width:10ch}
   .evgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,26px);align-items:start}
   /* a column of posters; the script moves each column at its own speed as the page scrolls */
@@ -845,7 +1006,7 @@
     margin-bottom:clamp(34px,6vh,64px)}
   .up__head h2{font-size:var(--fs-mega);max-width:10ch}
   .up__intro{margin:0;max-width:40ch;justify-self:end;font-size:clamp(17px,1.4vw,21px);line-height:1.5;color:var(--mute)}
-  /* the next night: the poster slot on the left, the title, facts and Discord button on the right */
+  /* the next night: the poster slot on the left, the title and facts on the right */
   .up-next{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(22px,4vw,64px);align-items:center;
     padding:clamp(16px,2.2vw,32px);border:1px solid var(--line);background:linear-gradient(135deg,rgba(101,0,168,.62),rgba(53,0,79,.25) 70%)}
   .up-next__ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;aspect-ratio:16/9;
@@ -860,7 +1021,6 @@
     font-size:16px;align-items:baseline}
   .up-next__facts dt{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
   .up-next__facts dd{margin:0;line-height:1.4;overflow-wrap:anywhere}
-  .up-next__acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(22px,3.5vh,34px)}
   /* further out: more nights, each a poster-shaped slot until its poster arrives. The slots are rounded prints like the
      Previous events posters, with no caption; a real poster goes in as the same .ev tile and opens in the same viewer */
   .up-more{margin-top:clamp(60px,10vh,120px)}
@@ -1010,6 +1170,36 @@
     .lb--posters .lb__keys span{display:none}   /* phones: just "Drag to close"; they step by swiping */
   }
 
+  /* ---------- pass 64: suggested images, for review ----------
+     Placeholders proposed for the dead space on each page. Each is one <figure class="rec"> in its page part, after a
+     "rec:" comment; deleting the figure (and, for the casino quote, the .rec-pair wrapper) and this block leaves no
+     trace. --ar sets its shape; the comment above each says what picture would go there */
+  .rec{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;margin:0;min-width:0;
+    padding:clamp(12px,1.4vw,18px);aspect-ratio:var(--ar,16/9);border:1px dashed rgba(255,255,255,.45);border-radius:14px;
+    color:var(--pale);overflow:hidden;
+    background:repeating-linear-gradient(135deg,rgba(255,255,255,.06) 0 10px,rgba(255,255,255,0) 10px 20px),rgba(26,0,39,.4)}
+  /* bar and services: a feature row keeps its name and words on the left, the price at the right, and the picture under
+     the price, so every row's picture lines up on the right edge */
+  .feature--rec{grid-template-columns:minmax(0,1fr) clamp(220px,24vw,340px);column-gap:clamp(24px,4vw,64px)}
+  .feature--rec .price{grid-column:2;grid-row:1;justify-self:end;text-align:right;white-space:normal}
+  /* on wide screens a long price reaches left past its column, into the gap, rather than wrapping */
+  @media (min-width:1200px){ .feature--rec .price{width:max-content;white-space:nowrap} }
+  .feature--rec .feature__desc{grid-column:1;grid-row:2;align-self:start}
+  .feature--rec .rec{grid-column:2;grid-row:2;margin-top:6px}
+  /* an entry under its group's heading alone (Strip DeathRoll): no h4, so the words take the first row beside the price */
+  .feature--solo .feature__desc{grid-row:1}
+  /* the casino quote and its picture side by side */
+  .rec-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(26px,5vw,80px);align-items:center;
+    margin:0 0 clamp(40px,7vh,80px)}
+  .rec-pair .luck{margin:0}
+  .games > .rec--cell{align-self:start;margin-top:clamp(20px,2.4vw,32px)}
+  @media (max-width:860px){ .rec-pair{grid-template-columns:minmax(0,1fr)} }
+  @media (max-width:760px){
+    .feature--rec{grid-template-columns:minmax(0,1fr)}
+    .feature--rec .price,.feature--rec .feature__desc,.feature--rec .rec{grid-column:1;grid-row:auto}
+    .feature--rec .rec{width:min(100%,420px)}
+  }
+
   /* ---------- reveals: one fade, once ----------
      Every heading, subheading and reveal block fades in the same way, once, the first time it enters the screen, and
      never again. The script sets .rv-ready only when it can watch the screen, so without it (or under reduced motion)
@@ -1046,7 +1236,7 @@
 </svg>
 
 <!-- ============ shared chrome, on every page: the skip link, the header with the logo (and the way home on inner pages),
-     the Aethernet menu panel and the corner Aethernet button that opens it ============ -->
+     the Site Index menu panel and the corner Site Index button that opens it ============ -->
 <!-- the intro's black screen and video come first (main page only); the skip link jumps to the welcome ticker on the main page and to <main> elsewhere -->
 <a class="skip" href="#top">Skip to content</a>
 
@@ -1057,24 +1247,25 @@
   <a class="hud__home" href="./"><svg aria-hidden="true"><use href="#arrow"/></svg>Back to the Den</a>
 </header>
 
-<aside class="panel" id="panel" aria-hidden="true" aria-label="Aethernet">
-  <button class="panel__close" id="panelClose" type="button" aria-label="Close the Aethernet">
-    <span class="panel__roll" aria-hidden="true"><span>Menu</span><span>Close</span></span>
+<aside class="panel" id="panel" aria-hidden="true" aria-label="Site Index">
+  <button class="panel__close" id="panelClose" type="button" aria-label="Close the Site Index">
+    <span class="panel__lbl" aria-hidden="true">Close</span>
     <span class="panel__x" aria-hidden="true"><i></i><i></i></span>
   </button>
   <!-- the left-hand side of the open menu: a screenshot of the page under the pointer (or keyboard focus); wide screens only -->
-  <div class="panel__peek" aria-hidden="true"><img data-src="menu/index.webp" alt="" width="960" height="600" data-peek="0"><img data-src="menu/bar.webp" alt="" width="960" height="600" data-peek="1"><img data-src="menu/services.webp" alt="" width="960" height="600" data-peek="2"><img data-src="menu/courts.webp" alt="" width="960" height="600" data-peek="3"><img data-src="menu/casino.webp" alt="" width="960" height="600" data-peek="4"><img data-src="menu/house.webp" alt="" width="960" height="600" data-peek="5"><img data-src="menu/rooms.webp" alt="" width="960" height="600" data-peek="6"><img data-src="menu/upcoming.webp" alt="" width="960" height="600" data-peek="7"><img data-src="menu/events.webp" alt="" width="960" height="600" data-peek="8"></div>
+  <div class="panel__peek" aria-hidden="true"><img data-src="menu/index.webp" alt="" width="960" height="600" data-peek="0"><img data-src="menu/bar.webp" alt="" width="960" height="600" data-peek="1"><img data-src="menu/services.webp" alt="" width="960" height="600" data-peek="2"><img data-src="menu/courts.webp" alt="" width="960" height="600" data-peek="3"><img data-src="menu/house.webp" alt="" width="960" height="600" data-peek="4"><img data-src="menu/casino.webp" alt="" width="960" height="600" data-peek="5"><img data-src="menu/rooms.webp" alt="" width="960" height="600" data-peek="6"><img data-src="menu/achievements.webp" alt="" width="960" height="600" data-peek="7"><img data-src="menu/upcoming.webp" alt="" width="960" height="600" data-peek="8"><img data-src="menu/events.webp" alt="" width="960" height="600" data-peek="9"></div>
   <nav aria-label="Pages">
   <ul class="panel__list">
     <li style="--i:0"><a href="./"><b>The Den</b> <span>Home</span></a></li>
-    <li style="--i:1"><a href="bar.html"><b>Bar</b> <span>Menu</span></a></li>
-    <li style="--i:2"><a href="services.html"><b>Services</b> <span>Temptations</span></a></li>
-    <li style="--i:3"><a href="courts.html"><b>Courts</b> <span>Succubi</span></a></li>
-    <li style="--i:4"><a href="casino.html"><b>Gamba</b> <span>Casino</span></a></li>
-    <li style="--i:5"><a href="house.html"><b>The House</b> <span>Staff</span></a></li>
-    <li style="--i:6"><a href="rooms.html"><b>Rooms</b> <span>Sanctuaries</span></a></li>
-    <li style="--i:7"><a href="upcoming.html"><b>Upcoming</b> <span>Events</span></a></li>
-    <li style="--i:8"><a href="events.html" aria-current="page"><b>Previous events</b> <span>Posters</span></a></li>
+    <li style="--i:1"><a href="bar.html"><b>Bar</b></a></li>
+    <li style="--i:2"><a href="services.html"><b>Services</b></a></li>
+    <li style="--i:3"><a href="courts.html"><b>Courts</b></a></li>
+    <li style="--i:4"><a href="house.html"><b>The House</b></a></li>
+    <li style="--i:5"><a href="casino.html"><b>Gamba</b></a></li>
+    <li style="--i:6"><a href="rooms.html"><b>Rooms</b></a></li>
+    <li style="--i:7"><a href="achievements.html"><b>Achievements</b></a></li>
+    <li style="--i:8"><a href="upcoming.html"><b>Upcoming</b></a></li>
+    <li style="--i:9"><a href="events.html" aria-current="page"><b>Previous events</b></a></li>
   </ul>
   </nav>
   <div class="panel__foot">
@@ -1083,7 +1274,7 @@
 </aside>
 
 <button class="menubar" id="menuBar" type="button" aria-expanded="false" aria-controls="panel">
-  <span>Aethernet</span>
+  <span>Site Index</span>
   <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="5" height="5"/><rect x="10" y="1" width="5" height="5"/><rect x="1" y="10" width="5" height="5"/><rect x="10" y="10" width="5" height="5"/></svg>
 </button>
 
@@ -1094,10 +1285,6 @@
     <div class="events__head">
       <div>
         <h2 class="rv spot"><span class="mask"><span>Previous</span></span><span class="mask"><span>events</span></span></h2>
-      </div>
-      <div class="events__next rv d2">
-        <p class="mono">What's next</p>
-        <a class="pill" href="upcoming.html">Upcoming <svg class="pill__arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
     </div>
 
@@ -1383,10 +1570,12 @@
   var $ = function(s,c){ return (c||document).querySelector(s); };
   var $$ = function(s,c){ return [].slice.call((c||document).querySelectorAll(s)); };
   var clamp = function(v,a,b){ return v<a?a:v>b?b:v; };
+  // one block that throws must not stop the blocks after it; the error still reaches the console
+  var run = function(n, f){ try { f(); } catch(e){ console.error('script block ' + n + ':', e); } };
 
   /* ---------- 1. the name as a neon sign (after motionkitui.com's Neon Sign): each word split into letters, each letter
      a faint tube with a lit copy over it; the sign strikes on letter by letter, one letter keeps buzzing ---------- */
-  (function(){
+  run(1, function(){
     var signs=$$('.neon'); if(!signs.length) return;
     // a fixed scatter, so each letter catches at its own moment but the sign behaves the same on every visit
     var delay=function(i){ return ((i*7919)%11)/11*0.7; };
@@ -1416,7 +1605,7 @@
       addEventListener('sd:intro-start',go);
       addEventListener('sd:revealed',function(){ setTimeout(go,250); });   // fallback: the intro was cut short before it started, so strike once the site is revealed
     }else setTimeout(strike,650);
-  })();
+  });
 
   /* ---------- 2. the logo: a looping video wherever it appears (the header, the hero, and the bar and Upcoming placeholders) ---------- */
   // WebKit (Safari, and every browser on iPhone and iPad) shows no WebM alpha: it gets the MP4 on black,
@@ -1456,7 +1645,7 @@
     v.parentNode.replaceChild(img,v);
     return img;
   }
-  (function(){
+  run(2, function(){
     var vids=$$('video.sdlogo'); if(!vids.length || reduce) return;   // under reduced motion the logo stays its still poster
     var introOn=document.documentElement.classList.contains('intro-on');
     if(noAutoplay){                                    // autoplay blocked: every logo becomes the animated image now, except the hero's while the intro runs (the intro swaps it)
@@ -1482,10 +1671,10 @@
     document.addEventListener('visibilitychange',function(){ vids.forEach(sync); });
     // the intro's handover calls this to start the hero's loop at once, counting it as on screen until the observer reports
     window.__sdSync=function(v){ if(v.tagName==='VIDEO' && !seen.has(v)) seen.set(v,true); sync(v); };
-  })();
+  });
 
   /* ---------- 3. the intro: main page only, when the reader arrives from outside the site or reloads ---------- */
-  (function(){
+  run(3, function(){
     var root=document.documentElement, box=$('#intro');
     if(!root.classList.contains('intro-on')) return;
     var vid=$('#introVid'), hero=$('.hero__logo .sdlogo');
@@ -1586,7 +1775,7 @@
       slowStart();                                     // if the video is slow to start, skip the intro: never hold the site behind black
     }
     setTimeout(finish, 9000);                          // and never hold it longer than the clip, whatever happens
-  })();
+  });
 
   /* ---------- 4. the wordmark: the name fitted to its frame, "The" aligned to it, the logo's glow placed ---------- */
   // rendered width is not exactly linear in font size (rounding, hinting, a fallback face while the display
@@ -1640,7 +1829,7 @@
   // the glow behind the hero logo follows the logo's box (it is a layer of its own: see the CSS); it is placed
   // again after every refit, since refitting the title moves the logo without resizing it
   var placeHalo=function(){};
-  (function(){
+  run(4, function(){
     var halo=$('.hero__halo'), slot=$('.hero__logo'), hero=$('#hero'); if(!halo || !slot || !hero) return;
     placeHalo=function place(){
       var logo=$('.sdlogo',slot); if(!logo) return;   // looked up each time: the logo may have become its animated image
@@ -1650,18 +1839,18 @@
     };
     if(window.ResizeObserver) new ResizeObserver(function(){ placeHalo(); }).observe(slot);
     addEventListener('load',function(){ placeHalo(); });
-  })();
+  });
   function fitAll(){ fitWord($('#heroWord')); alignThe(); placeHalo(); }
-  fitAll();
+  run(4, fitAll);
   // refit 140ms after the last resize event rather than on every one
   var fitT; addEventListener('resize',function(){ clearTimeout(fitT); fitT=setTimeout(fitAll,140); });
   if(document.fonts && document.fonts.ready){ document.fonts.ready.then(fitAll); }
   // the scrollbar appears once the content is in, narrowing the fit box: measure again after it settles
   addEventListener('load',function(){ setTimeout(fitAll,400); setTimeout(fitAll,1200); });
 
-  /* ---------- 5. the Aethernet menu panel: opening, closing, focus, and the two buttons that open it ---------- */
-  (function(){
-    // btn is the hero's own Aethernet button (main page only); bar is the corner button, on every page
+  /* ---------- 5. the Site Index menu panel: opening, closing, focus, and the two buttons that open it ---------- */
+  run(5, function(){
+    // btn is the hero's own Site Index button (main page only); bar is the corner button, on every page
     var btn=$('#menuBtn'), bar=$('#menuBar'), panel=$('#panel'), closeBtn=$('#panelClose');
     if((!btn && !bar) || !panel) return;
     var first=panel.querySelector('a');
@@ -1689,12 +1878,13 @@
       // the sheet opens as a circle from the centre of the button that was pressed (and closes back into it); the
       // Close button moves with it (--ox/--oy). Moved with transitions off: otherwise the closed circle glides from its
       // old centre (the top right on the first open, or the other button) and the sheet opens from somewhere along the way
-      var r=open && focusBack ? focusBack.getBoundingClientRect() : null, pad='';
+      var r=open && focusBack ? focusBack.getBoundingClientRect() : null, pad='', top='';
       if(r){
         panel.style.transition='none';
         panel.style.setProperty('--ox',(r.left+r.width/2)+'px'); panel.style.setProperty('--oy',(r.top+r.height/2)+'px');
       }
       if(open && panel.style.paddingBottom) panel.style.paddingBottom='';   // a lift left from an earlier open (short screens)
+      if(open && panel.style.paddingTop){ panel.style.paddingTop=''; panel.style.removeProperty('--rowk'); }   // and room made under a Close pill at the top
       // the one layout pass, then the reads while it is clean. The Close button sits where the menu opened from; when
       // a row or the foot would fall under it, the sheet's content lifts clear above it (and the sheet scrolls if it
       // must). The rows and foot are laid out while the sheet is hidden, so they can be measured before it opens (the
@@ -1704,15 +1894,33 @@
       if(open && closeBtn){
         panel.scrollTop=0;
         var c=closeBtn.getBoundingClientRect();
-        var hit=[].slice.call(panel.querySelectorAll('.panel__list li,.panel__foot > *')).some(function(el){
+        // does a row or the foot fall under the pill, were it set between L and R across?
+        var hits=function(L,R){ return [].slice.call(panel.querySelectorAll('.panel__list li,.panel__foot > *')).some(function(el){
           var q=el.getBoundingClientRect();
-          return q.right>c.left-12 && q.left<c.right+12 && q.bottom>c.top-20 && q.top<c.bottom+12;
-        });
-        if(hit) pad=(panel.clientHeight-c.top+16)+'px';
+          return q.right>L-12 && q.left<R+12 && q.bottom>c.top-20 && q.top<c.bottom+12;
+        }); };
+        var hit=hits(c.left,c.right);
+        // the Close pill always stays on the Site Index button that was pressed, so the button turns into it in one
+        // motion. Opened from the hero's (top right, under the Lifestream box), the rows start below it (top), set smaller
+        // if they no longer fit; from the corner button (bottom right) the content lifts clear above it (pad)
+        var fixed=getComputedStyle(closeBtn).position==='fixed';
+        if(hit && fixed && focusBack===btn && btn && c.top<panel.clientHeight/2) top=(c.bottom+14)+'px';   // phones keep Close at the foot
+        else if(hit) pad=(panel.clientHeight-c.top+16)+'px';
       }
       // then the writes
       if(r) panel.style.transition='';
       if(open && pad) panel.style.paddingBottom=pad;
+      if(open && top){
+        panel.style.paddingTop=top;
+        // the one extra layout read, only in this case: how far the rows and the foot now run past the sheet
+        // (twice at most: the rows' gaps do not scale with the type, so the first guess can fall a few px short)
+        var lst=$('.panel__list',panel), k=1;
+        for(var n=0; n<2 && lst; n++){
+          var over=panel.scrollHeight-panel.clientHeight; if(over<=0) break;
+          var L=lst.getBoundingClientRect().height; if(!L) break;
+          k=Math.max(.6,k*(1-(over+6)/L)); panel.style.setProperty('--rowk',k.toFixed(3));
+        }
+      }
       panel.classList.toggle('is-open',open);
       [btn,bar].forEach(function(b){ if(b) b.setAttribute('aria-expanded',open?'true':'false'); });
       panel.setAttribute('aria-hidden',open?'false':'true');
@@ -1737,7 +1945,7 @@
         if(panel.classList.contains('is-open')) behind.forEach(function(el){ el.inert=true; });
       },760);
     }
-    // Close and Escape send focus to whichever Aethernet button is on screen now: the corner button once it is
+    // Close and Escape send focus to whichever Site Index button is on screen now: the corner button once it is
     // showing (and on every inner page), otherwise the hero's
     var opener=null;
     function back(){
@@ -1776,15 +1984,15 @@
 
     // inner pages have no hero button: the corner button is simply always on
     if(bar && !btn){ bar.classList.add('is-on'); return; }
-    // on the main page the hero's button stays in the hero and fades out as it nears the top edge; once it has
-    // gone, the corner button fades in at the bottom right (and out again on the way back up)
+    // on the main page the hero's button stays in the hero (top right, under the Lifestream box) and fades out as it
+    // nears the top edge; once it has gone, the corner button fades in at the bottom right (and out again on the way up)
     if(bar){
       var ticking=false;
       function place(){
         ticking=false;
         var r=btn.getBoundingClientRect(), vh=document.documentElement.clientHeight;
-        // fully visible until its top is 20% from the top edge, gone by 6%
-        var f=clamp((r.top-vh*.06)/(vh*.14),0,1);
+        // fully visible until its top is 102px from the top edge, gone by 12px (it rests lower than that)
+        var f=clamp((r.top-12)/90,0,1);
         if(reduce) f=f<.5?0:1;
         btn.style.opacity=f<1?f.toFixed(3):'';
         btn.classList.toggle('is-away',f===0);
@@ -1799,20 +2007,20 @@
       if(document.fonts && document.fonts.ready) document.fonts.ready.then(req);
       addEventListener('load',function(){ req(); setTimeout(req,500); setTimeout(req,1300); });
     }
-  })();
+  });
 
   /* ---------- 6. the hero's Discord invite: solid blue until it has been clicked, remembered in localStorage ---------- */
-  (function(){
+  run(6, function(){
     var d=$('#heroDiscord'); if(!d) return;
     var KEY='sd-discord-clicked';
     try{ if(localStorage.getItem(KEY)==='1') d.classList.add('is-joined'); }catch(e){}
     function done(){ d.classList.add('is-joined'); try{ localStorage.setItem(KEY,'1'); }catch(e){} }
     d.addEventListener('click',done);
     d.addEventListener('auxclick',function(e){ if(e.button===1) done(); });   // a middle-click opens the invite too, so it counts
-  })();
+  });
 
   /* ---------- 7. reveals: every heading and block fades in once, the first time it is on screen ---------- */
-  (function(){
+  run(7, function(){
     var els=$$('.rv');
     if(!('IntersectionObserver' in window) || reduce || !els.length){ return; }
     // only now may anything start hidden: without an observer, nothing is hidden
@@ -1823,12 +2031,12 @@
       });
     },{threshold:0});
     els.forEach(function(el){ io.observe(el); });
-  })();
+  });
 
   /* ---------- 8. the poster wall: each poster at its own shape, newest first, placed into the shortest column (three,
      or two from 900px down); the latest twelve until the reader asks for all; the columns drift at different speeds
      as the page scrolls ---------- */
-  (function(){
+  run(8, function(){
     var grid=$('#evgrid'); if(!grid) return;
     // wide matches at 900px and narrower, where the wall has two columns
     var SHOW=12, all=false, more=$('#evMore'), wide=matchMedia('(max-width:900px)');
@@ -1876,10 +2084,10 @@
     if(wide.addEventListener) wide.addEventListener('change',layout); else if(wide.addListener) wide.addListener(layout);
     addEventListener('scroll',paint,{passive:true});
     addEventListener('resize',paint);
-  })();
+  });
 
   /* ---------- 9. deep links (courts.html#name) open that court's profile ---------- */
-  (function(){
+  run(9, function(){
     function openHash(){
       var id=location.hash.slice(1); if(!id) return;
       var el=document.getElementById(id);
@@ -1891,10 +2099,10 @@
     }
     addEventListener('hashchange',openHash);
     openHash();
-  })();
+  });
 
   /* ---------- 10. the hours, in the reader's own time zone: Saturday 8pm to 2am Sydney time, converted ---------- */
-  (function(){
+  run(10, function(){
     var OPEN_DAY=6, OPEN_MIN=20*60, SYD='Australia/Sydney';
 
     // minutes a zone is ahead of UTC at a given instant (Sydney by default); null if Intl is missing
@@ -1948,43 +2156,32 @@
       set('hoursEvery', 'every '+dayName);
     }
 
-  })();
+  });
 
-  /* ---------- 11. the welcome ticker ----------
-     One set holds the words once for screen readers; copies of the group (hidden from them) pad the set to at least
-     the strip's width, then the whole set is doubled and the track slides by half: a seamless loop. The pace is fixed
-     in pixels per second, so a phone and a wide screen scroll at the same speed */
-  (function(){
+  /* ---------- 11. the welcome banner: the welcome and the list sized to fit the strip in one line (12-18px); where
+     that would take less than 12px, the strip wraps (.is-wrap) and the CSS sets the sizes ---------- */
+  run(11, function(){
     var t=$('#welcome.ticker'); if(!t) return;
-    var view=$('.ticker__view',t), track=$('.ticker__track',t), set=$('.ticker__set',t), group=$('.ticker__group',t), btn=$('#tickerToggle');
-    if(reduce) return;                                 // under reduced motion the ticker stands still and scrolls by hand
-    var PACE=52, lastW=0;                              // PACE in pixels per second; lastW is the strip width the loop was built for
-    function build(){
-      var vw=view.clientWidth; if(!vw) return;
-      if(vw===lastW && track.children.length>1) return; lastW=vw;   // same width as last time: the loop already fits
-      // back to one group and one set, then pad and double again for the new width
-      while(set.children.length>1) set.removeChild(set.lastChild);
-      while(track.children.length>1) track.removeChild(track.lastChild);
-      var gw=group.getBoundingClientRect().width; if(!gw) return;
-      for(var n=1; n*gw<vw; n++){ var g=group.cloneNode(true); g.setAttribute('aria-hidden','true'); g.querySelectorAll('[id]').forEach(function(e){ e.removeAttribute('id'); }); set.appendChild(g); }
-      var twin=set.cloneNode(true); twin.setAttribute('aria-hidden','true'); twin.querySelectorAll('[id]').forEach(function(e){ e.removeAttribute('id'); });
-      track.appendChild(twin);
-      t.style.setProperty('--tdur',(set.getBoundingClientRect().width/PACE).toFixed(1)+'s');
-      t.classList.add('is-running');
+    var view=$('.ticker__view',t), text=$('.ticker__text',t), list=$('.ticker__mono',t);
+    if(!view || !text || !list) return;
+    var MIN=12, MAX=18;
+    function fit(){
+      var avail=view.clientWidth; if(!avail) return;
+      t.classList.remove('is-wrap'); view.style.setProperty('--tfs',MAX+'px');
+      // the line's width at MAX: both parts and the space between them scale with the one size
+      var w=text.getBoundingClientRect().width+list.getBoundingClientRect().width+parseFloat(getComputedStyle(list).marginLeft);
+      if(!w) return;
+      var fs=Math.min(MAX,Math.floor(MAX*avail/w*0.98*10)/10);
+      if(fs<MIN){ view.style.removeProperty('--tfs'); t.classList.add('is-wrap'); }
+      else view.style.setProperty('--tfs',fs+'px');
     }
-    // build now, and again once the fonts are in (they change the group's width)
-    build();
-    if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ lastW=0; build(); });
-    addEventListener('resize',function(){ clearTimeout(t._b); t._b=setTimeout(build,160); });
-    if(btn) btn.addEventListener('click',function(){
-      var paused=t.classList.toggle('is-paused');
-      btn.setAttribute('aria-pressed',paused?'true':'false');
-      btn.setAttribute('aria-label',paused?'Play the ticker':'Pause the ticker');
-    });
-  })();
+    fit();
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    addEventListener('resize',function(){ clearTimeout(t._f); t._f=setTimeout(fit,140); });
+  });
 
   /* ---------- 12. the event posters: the full-screen viewer for every poster on the wall ---------- */
-  (function(){
+  run(12, function(){
     var list=$$('.ev').map(function(fig){
       var img=fig.querySelector('img'), a=fig.querySelector('a');
       return {src:img.getAttribute('src'), title:a.getAttribute('data-title')||'', date:a.getAttribute('data-date')||'',
@@ -2125,10 +2322,10 @@
         });
       });
     })();
-  })();
+  });
 
   /* ---------- 13. court profiles: one open at a time, animated by the grid row ---------- */
-  (function(){
+  run(13, function(){
     var courts=$$('.court'); if(!courts.length) return;
     var OPEN=460, CLOSE=340;                         // the open and close transitions in the CSS (.46s and .34s), in ms
     function wrap(d){ var w=d.nextElementSibling; return w && w.classList.contains('court__wrap') ? w : null; }   // the profile sits right after its tile
@@ -2151,12 +2348,13 @@
       var w=wrap(d), done=false;
       function fin(){
         if(done) return; done=true;
+        if(w) w.removeEventListener('transitionend',end);
         d.classList.remove('is-closing');
         d.open=false;                                // the browser hides the content again once the details element is closed
       }
-      if(w) w.addEventListener('transitionend', function(e){
-        if(e.propertyName==='grid-template-rows') fin();
-      }, {once:true});
+      // only the row's own transition counts: the body's fade bubbles up here too and ends first
+      function end(e){ if(e.target===w && e.propertyName==='grid-template-rows'){ w.removeEventListener('transitionend',end); fin(); } }
+      if(w) w.addEventListener('transitionend', end);
       setTimeout(fin, CLOSE+80);                     // a fallback in case the transitionend event is missed
     }
     // the other courts that are open or still closing
@@ -2186,10 +2384,28 @@
         if(above) hold(sum);
       });
     });
-  })();
+  });
+  /* ---------- 13b. the court and staff photos load and decode ahead of time: once the page has settled, every
+     profile's prints (hidden in the closed profiles, so the browser would otherwise wait) are fetched and decoded one
+     after another, so the first opening of a profile has its pictures ready instead of decoding them mid-animation ---------- */
+  run('13b', function(){
+    var imgs=$$('.court__pic img,.court__print img'); if(!imgs.length) return;
+    var kept=[], seen={};
+    function next(i){
+      if(i>=imgs.length) return;
+      var im=imgs[i], src=im.currentSrc || im.getAttribute('src');
+      im.loading='eager';
+      if(seen[src]){ next(i+1); return; } seen[src]=1;
+      var pre=new Image(); pre.decoding='async'; pre.src=src; kept.push(pre);   // kept, so the decoded copy is not dropped
+      var go=function(){ next(i+1); };
+      (pre.decode ? pre.decode() : Promise.resolve()).then(go,go);
+    }
+    function start(){ (window.requestIdleCallback || function(f){ return setTimeout(f,200); })(function(){ next(0); }); }
+    if(document.readyState==='complete') start(); else addEventListener('load',start);
+  });
   /* ---------- 14. court and staff photos: the prints drop onto the pile as a profile opens and fan out like a hand of
      cards (after motionkitui.com's Photo Fan); a full-screen viewer for the whole set ---------- */
-  (function(){
+  run(14, function(){
     var shots=$$('.court__shot'); if(!shots.length) return;
     var touch=false;   // the last press came from a finger: a tap fans the pile, a tap on a print raises it, a tap on the raised one opens it
     addEventListener('pointerdown',function(e){ touch=e.pointerType!=='mouse'; },true);
@@ -2295,10 +2511,10 @@
       if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)){ step(dx<0?1:-1); swiped=true; setTimeout(function(){ swiped=false; },0); }
     });
     lb.addEventListener('pointercancel',function(){ dragging=false; });
-  })();
+  });
 
   /* ---------- 15. the bar: hovering an item shows its picture in the photo slot beside the list ---------- */
-  (function(){
+  run(15, function(){
     var ph=$('.drinks__ph'); if(!ph) return;
     var imgs=$$('img[data-shot]',ph);
     function show(i){ imgs.forEach(function(im){ im.classList.toggle('is-on', +im.getAttribute('data-shot')===i); }); }
@@ -2308,19 +2524,25 @@
     // a mouse leaving the list puts the slot back; a tap on a phone keeps its picture until the next tap
     var list=$('.drinks');
     if(list) list.addEventListener('pointerleave',function(e){ if(e.pointerType==='mouse') show(-1); });
-  })();
+  });
 
 
   /* ---------- 16. Spotlight headings (after motionkitui.com's Spotlight Text): a lit copy over the dim heading, its
      radial mask following the pointer on a spring (stiffness 160, damping 26) and sweeping across by itself, there
      and back over about 14 seconds, while left alone ---------- */
-  (function(){
+  run(16, function(){
     $$('.spot').forEach(function(h){
       var lit=document.createElement('span'); lit.className='spot__lit'; lit.setAttribute('aria-hidden','true');
-      lit.innerHTML=h.innerHTML;
-      var inks=$$('.mask > span',lit);
-      if(inks.length) inks.forEach(function(x){ x.classList.add('spot__ink'); });
-      else { var w=document.createElement('span'); w.className='spot__ink'; while(lit.firstChild) w.appendChild(lit.firstChild); lit.appendChild(w); }
+      // a Signature heading (Courts, Staff) lends the light its word alone, so the flourish is not drawn twice; the
+      // copy inherits the heading's --sig, so it is written out together with the word underneath
+      var word=h.classList.contains('sig') ? $('.sig__t',h) : null;
+      if(word){ var c=word.cloneNode(true); c.classList.add('spot__ink'); lit.appendChild(c); }
+      else {
+        lit.innerHTML=h.innerHTML;
+        var inks=$$('.mask > span',lit);
+        if(inks.length) inks.forEach(function(x){ x.classList.add('spot__ink'); });
+        else { var w=document.createElement('span'); w.className='spot__ink'; while(lit.firstChild) w.appendChild(lit.firstChild); lit.appendChild(w); }
+      }
       h.appendChild(lit);
       // the light's radius scales with the type: the demo's 180px at 48px
       var r=function(){ return parseFloat(getComputedStyle(h).fontSize)*3.75; };
@@ -2342,11 +2564,11 @@
       h.addEventListener('pointerleave',function(){ over=false; });
       new IntersectionObserver(function(es){ seen=es[0].isIntersecting; if(seen && !raf){ last=0; raf=requestAnimationFrame(frame); } }).observe(h);
     });
-  })();
+  });
 
   /* ---------- 17. the Prism heading (after motionkitui.com's Prism Text): the red and blue fringes split toward the pointer,
      up to the demo's 6px at its 56px type (scaled with ours), and rest at a third of that ---------- */
-  (function(){
+  run(17, function(){
     $$('.prism').forEach(function(h){
       var split=function(){ return 6*parseFloat(getComputedStyle(h).fontSize)/56; };
       function rest(){ h.style.setProperty('--px',(split()/3).toFixed(2)+'px'); h.style.setProperty('--py','0px'); }
@@ -2359,12 +2581,12 @@
       });
       h.addEventListener('pointerleave',rest);
     });
-  })();
+  });
 
   /* ---------- 18. Signature headings (after motionkitui.com's Signature): written out by a soft-edged mask moving from
      -16% to 104% over 2.2s (cubic-bezier .37,0,.63,1) once a third of the heading is on screen; at 90% the flourish
      fades in and draws itself over .6s ---------- */
-  (function(){
+  run(18, function(){
     var sigs=$$('.sig'); if(!sigs.length || reduce) return;   // under reduced motion the word is simply written, flourish and all
     // cubic-bezier(.37,0,.63,1) as y(x), by bisection on x(t)
     var c=function(a,b,t){ return 3*(1-t)*(1-t)*t*a+3*(1-t)*t*t*b+t*t*t; };
@@ -2381,11 +2603,11 @@
       },{threshold:.35});
       io.observe(h);
     });
-  })();
+  });
 
   /* ---------- 19. the copy button (after motionkitui.com's Copy Button): the Clipboard API, falling back to a hidden
      textarea; shows Copied, and announces it, only once one of them worked, then returns to rest after 1.8s ---------- */
-  (function(){
+  run(19, function(){
     $$('.copy__btn').forEach(function(b){
       var status=$('[role="status"]',b), timer=0;
       function fallback(text){
@@ -2403,7 +2625,7 @@
         else if(fallback(text)) done();
       });
     });
-  })();
+  });
 })();
 </script>
 </body>
