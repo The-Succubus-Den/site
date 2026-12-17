@@ -1249,7 +1249,7 @@
     <!-- placeholder for a photo of the bar (the logo and a dimmed "Image to come"): swap it for an <img> at 4:5. Hovering an
          item shows its own picture here instead (the DRINKSHOTS marker: one 4:5 image per item, in list order, from
          parts/placeholders.py until the real shots arrive) -->
-    <figure class="drinks__ph" aria-hidden="true"><video class="sdlogo" width="240" height="210" poster="logo/sd-loop-poster-240.webp" data-webm="logo/sd-loop-240.webm" data-mp4="logo/sd-loop-240.mp4" data-avif="logo/sd-loop-240.avif" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true"></video><em>Image to come</em><img src="bar/temptress.jpg" alt="" width="800" height="1000" data-shot="0" loading="lazy" decoding="async" data-depth="doc"><img src="bar/visions-of-pleasure.jpg" alt="" width="800" height="1000" data-shot="1" loading="lazy" decoding="async" data-depth="doc"><img src="bar/seductive-kiss.jpg" alt="" width="800" height="1000" data-shot="2" loading="lazy" decoding="async" data-depth="doc"><img src="bar/essence-of-life.jpg" alt="" width="800" height="1000" data-shot="3" loading="lazy" decoding="async" data-depth="doc"><img src="bar/lucid-nightmare.jpg" alt="" width="800" height="1000" data-shot="4" loading="lazy" decoding="async" data-depth="doc"><img src="bar/demon-s-gift.jpg" alt="" width="800" height="1000" data-shot="5" loading="lazy" decoding="async" data-depth="doc"><img src="bar/cowco-milk.jpg" alt="" width="800" height="1000" data-shot="6" loading="lazy" decoding="async" data-depth="doc"></figure>
+    <figure class="drinks__ph" aria-hidden="true"><video class="sdlogo" width="240" height="210" poster="logo/sd-loop-poster-240.webp" data-webm="logo/sd-loop-240.webm" data-mp4="logo/sd-loop-240.mp4" data-avif="logo/sd-loop-240.avif" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true"></video><em>Image to come</em><img src="bar/temptress.jpg" src-depth="bar/temptress.depth.png" alt="" width="800" height="1000" data-shot="0" loading="lazy" decoding="async" data-depth="doc"><img src="bar/visions-of-pleasure.jpg" src-depth="bar/visions-of-pleasure.depth.png" alt="" width="800" height="1000" data-shot="1" loading="lazy" decoding="async" data-depth="doc"><img src="bar/seductive-kiss.jpg" src-depth="bar/seductive-kiss.depth.png" alt="" width="800" height="1000" data-shot="2" loading="lazy" decoding="async" data-depth="doc"><img src="bar/essence-of-life.jpg" src-depth="bar/essence-of-life.depth.png" alt="" width="800" height="1000" data-shot="3" loading="lazy" decoding="async" data-depth="doc"><img src="bar/lucid-nightmare.jpg" src-depth="bar/lucid-nightmare.depth.png" alt="" width="800" height="1000" data-shot="4" loading="lazy" decoding="async" data-depth="doc"><img src="bar/demon-s-gift.jpg" src-depth="bar/demon-s-gift.depth.png" alt="" width="800" height="1000" data-shot="5" loading="lazy" decoding="async" data-depth="doc"><img src="bar/cowco-milk.jpg" src-depth="bar/cowco-milk.depth.png" alt="" width="800" height="1000" data-shot="6" loading="lazy" decoding="async" data-depth="doc"></figure>
     </div>
 
     <!-- the bar's extras: the buyout, body shots and bar games -->
@@ -2467,16 +2467,19 @@
 <script type="module">
   /* ---------- 22. the photos' depth: img-auto-parallax (img-auto-parallax.vercel.app, MIT, by Anthony Fu). Every photo
      marked data-depth (the court and staff tiles and their prints, the poster wall, the bar's pictures) becomes an
-     <img-auto-parallax>: a depth model (FastDepth, bundled, run on the reader's graphics card) estimates how near each
-     pixel is, and the foreground shifts over the background as the pointer moves over it (data-depth="doc": anywhere on
-     the page), or with the phone's tilt. Only where WebGPU is available and motion is welcome: otherwise, and if the
-     download fails, the photos stay plain pictures. The model and each photo's depth map are kept in the browser, so a
-     second visit skips the estimate ---------- */
+     <img-auto-parallax>. Each carries a precompiled src-depth map when the build found one beside the photo; otherwise
+     FastDepth estimates depth in the browser. The foreground shifts over the background as the pointer moves over it
+     (data-depth="doc": anywhere on the page), or with the phone's tilt. Only when motion is welcome: otherwise, and if
+     the download fails, the photos stay plain pictures. WebGPU is required when any photo still needs the model;
+     precompiled-only pages can fall back to WebGL ---------- */
   const photos = [...document.querySelectorAll("img[data-depth]")];
-  if (photos.length && "gpu" in navigator && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const motionOk = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const needsModel = photos.some((img) => !img.getAttribute("src-depth"));
+  const gpuOk = "gpu" in navigator || !needsModel;
+  if (photos.length && motionOk && gpuOk) {
     try {
       const m = await import("https://cdn.jsdelivr.net/npm/img-auto-parallax-cdn@0.3.3/dist/index.mjs");
-      m.configure({ model: "fastdepth", cacheModel: "cache-api", cacheDepthMap: "indexeddb" });
+      m.configure({ model: "fastdepth", cacheModel: needsModel ? "cache-api" : false, cacheDepthMap: "indexeddb" });
       m.defineImgAutoParallax();
       await customElements.whenDefined("img-auto-parallax");
       let tiles = 0;

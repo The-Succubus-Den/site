@@ -2482,16 +2482,19 @@
 <script type="module">
   /* ---------- 22. the photos' depth: img-auto-parallax (img-auto-parallax.vercel.app, MIT, by Anthony Fu). Every photo
      marked data-depth (the court and staff tiles and their prints, the poster wall, the bar's pictures) becomes an
-     <img-auto-parallax>: a depth model (FastDepth, bundled, run on the reader's graphics card) estimates how near each
-     pixel is, and the foreground shifts over the background as the pointer moves over it (data-depth="doc": anywhere on
-     the page), or with the phone's tilt. Only where WebGPU is available and motion is welcome: otherwise, and if the
-     download fails, the photos stay plain pictures. The model and each photo's depth map are kept in the browser, so a
-     second visit skips the estimate ---------- */
+     <img-auto-parallax>. Each carries a precompiled src-depth map when the build found one beside the photo; otherwise
+     FastDepth estimates depth in the browser. The foreground shifts over the background as the pointer moves over it
+     (data-depth="doc": anywhere on the page), or with the phone's tilt. Only when motion is welcome: otherwise, and if
+     the download fails, the photos stay plain pictures. WebGPU is required when any photo still needs the model;
+     precompiled-only pages can fall back to WebGL ---------- */
   const photos = [...document.querySelectorAll("img[data-depth]")];
-  if (photos.length && "gpu" in navigator && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const motionOk = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const needsModel = photos.some((img) => !img.getAttribute("src-depth"));
+  const gpuOk = "gpu" in navigator || !needsModel;
+  if (photos.length && motionOk && gpuOk) {
     try {
       const m = await import("https://cdn.jsdelivr.net/npm/img-auto-parallax-cdn@0.3.3/dist/index.mjs");
-      m.configure({ model: "fastdepth", cacheModel: "cache-api", cacheDepthMap: "indexeddb" });
+      m.configure({ model: "fastdepth", cacheModel: needsModel ? "cache-api" : false, cacheDepthMap: "indexeddb" });
       m.defineImgAutoParallax();
       await customElements.whenDefined("img-auto-parallax");
       let tiles = 0;
