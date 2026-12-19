@@ -382,6 +382,9 @@
   /* the pill: Glisse makes an icon-only button a circle; the word (put in by the script) widens it */
   .gmenu .lg-menu > .lg-button[data-icon="only"]{width:auto;padding:0 17px 0 13px;gap:10px}
   .gmenu__word{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;line-height:1}
+  /* the pill's edge glows in the hero name's neon pink (--red, the sign's gas colour), so it shows on every page; Glisse's own rim shadows come first, unchanged */
+  .gmenu .lg-menu > .lg-button.lg-glass{box-shadow:inset 0 4px 10px var(--lg-field-inner),0 0 0 .5px var(--lg-field-outline),1.5px 0 0 -.5px var(--lg-field-shade),-1.5px 0 0 -.5px var(--lg-field-shade),0 1px 3px var(--lg-drop),
+    0 0 0 1px color-mix(in srgb,var(--red) 85%,transparent),0 0 10px color-mix(in srgb,var(--red) 55%,transparent),0 0 24px color-mix(in srgb,var(--red) 30%,transparent)}
   /* desktops: bigger entries in the list of pages */
   @media (min-width:1024px){
     .gmenu .lg-menu-card{width:256px;font-size:17px;border-radius:24px}
