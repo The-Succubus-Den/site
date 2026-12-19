@@ -281,13 +281,15 @@
      the hours line under the opening sentence; the logo keeps its size */
   .page-home .hero{--home-pad:calc(clamp(40px,3.6vw,56px) + 2 * clamp(14px,1.8vw,26px) + 10px - (1.1 * clamp(22px,1.9vw,29px) + 10px));
     padding-top:var(--home-pad)}
-  /* the Navigation menu sits at the top right of the hero, so the column under it (the address and the Lifestream box)
-     starts below it; on phones, where that column stacks under the opening sentence, the whole block does */
-  .page-home .hero__where{padding-top:max(0px,var(--menu-top) + var(--menu-h) + 14px - var(--home-pad))}
-  @media (max-width:760px){
-    .page-home .hero__ui{padding-top:max(0px,var(--menu-top) + var(--menu-h) + 10px - var(--home-pad))}
-    .page-home .hero__where{padding-top:0}
-  }
+  /* on the main page the Navigation menu is not fixed at the top right: it sits in the hero, under the Lifestream box
+     (at the right of it on wide screens, at the left on phones), a little larger than on the inner pages so it stands
+     out. Its list of pages still grows out of the pill, over the logo */
+  .page-home .gmenu{position:relative;z-index:1;top:auto;right:auto;--lg-control-size:46px;--lg-control-font:15px}
+  .page-home .gmenu .lg-menu > .lg-button[data-icon="only"]{padding:0 20px 0 15px;gap:11px}
+  .page-home .gmenu .lg-menu > .lg-button > svg{width:22px;height:22px}
+  .page-home .gmenu__word{font-size:13px}
+  /* on phones the pill is at the left, so its list grows from its left edge, not off the screen */
+  @media (max-width:760px){ .page-home .gmenu .lg-menu-card{left:0;right:auto;transform-origin:20px 20px} }
   /* ---------- the intro: a black screen, the logo striking on, the site fading in around it ----------
      Main page only, when the reader arrives from outside the site or reloads it. A small script in the head sets
      .intro-on before the first paint, so the site never shows first. The intro video is laid exactly over the hero
@@ -334,8 +336,11 @@
   .hud__home svg{width:13px;height:9px;fill:currentColor;transform:scaleX(-1)}
   /* the foot of every inner page: back to the Den, and on to the next page in the menu (the last page links back one) */
   .pagenav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;background:var(--ground);
-    padding:clamp(28px,5vh,48px) var(--gutter);
+    padding:clamp(20px,3.4vh,34px) var(--gutter) clamp(12px,2vh,20px);
     border-top:1px solid var(--line)}
+  /* the last section before it ends sooner, so the page's foot (the way on and the copyright line) is not far below
+     the last of the content */
+  .page-sub main > section:not(.events):has(+ .pagenav){padding-bottom:clamp(44px,6.5vh,80px)}   /* the poster wall's own is already less */
   .pagenav .pill--back .pill__arrow{transform:scaleX(-1)}
   /* ---------- the 404: a dark room, the code as a neon sign, the way back, and a list of every room ---------- */
   .lost{position:relative;overflow:hidden;min-height:100svh;display:flex;flex-direction:column;justify-content:center;
@@ -364,8 +369,8 @@
      word Navigation, that the list of pages grows out of, as on iOS. Glisse brings its own stylesheet (injected first
      in <head>) and handles reduced motion, reduced transparency and contrast itself; ours are the placing, the word,
      a darker glass and, on desktops, bigger entries. It is fixed at the top right of every page, level with the
-     header's logo (--menu-top; --menu-h is the pill's height), so it stays in reach all the way down ---------- */
-  :root{--menu-top:calc(clamp(14px,1.8vw,26px) + (clamp(44px,4vw,62px) - 40px) / 2);--menu-h:40px}
+     header's logo (--menu-top), so it stays in reach all the way down (on the main page it sits in the hero) ---------- */
+  :root{--menu-top:calc(clamp(14px,1.8vw,26px) + (clamp(44px,4vw,62px) - 40px) / 2)}
   .gmenu{position:fixed;z-index:98;top:calc(var(--menu-top) + env(safe-area-inset-top));right:var(--gutter);
     display:flex;align-items:center;font-family:var(--text);--lg-foreground:#FFFFFF;
     /* a darker glass than Glisse's dark grey, so the pill and its list stand out over the photos (--lg-glass is the
@@ -1203,9 +1208,8 @@
   <a class="hud__home" data-gbtn="back" href="/site/"><svg aria-hidden="true"><use href="#arrow"/></svg>Back to the Den</a>
 </header>
 
-<!-- the Navigation menu, fixed at the top right of every page: Glisse's glass pill, with the grid and the word
-     Navigation inside it. The links are the menu's items: the script reads them, mounts the Glisse Menu in
-     .gmenu__mount, and the list of pages grows out of the pill, downward -->
+<!-- the Navigation menu (parts/build.py's MENU), fixed at the top right of every inner page; on the main page it
+     sits in the hero instead, under the Lifestream box -->
 <div class="gmenu" id="menuBar" data-theme="dark">
   <div class="gmenu__mount"></div>
   <ul class="gmenu__links" aria-label="Pages">
